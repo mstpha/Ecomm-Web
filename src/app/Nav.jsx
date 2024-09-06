@@ -1,0 +1,123 @@
+import React, { useState, useRef, useEffect } from 'react';
+import { Menu, ShoppingCart, Search, X, Home, ShoppingBag } from 'lucide-react';
+import { Link, useNavigate } from 'react-router-dom';
+import ShoppingCartSideNav from './ShoppingCartSideNav';
+const Nav = ({ setSearchTerm, cartItems, updateCartItem, removeCartItem }) => {
+  const [isSideNavOpen, setIsSideNavOpen] = useState(false);
+  const [localSearchTerm, setLocalSearchTerm] = useState('');
+  const [isCartOpen, setIsCartOpen] = useState(false);
+  const cartNavRef = useRef(null);
+
+  const sideNavRef = useRef(null);
+  const navigate = useNavigate();
+
+  useEffect(() => {
+    const handleClickOutside = (event) => {
+      if (sideNavRef.current && !sideNavRef.current.contains(event.target)) {
+        setIsSideNavOpen(false);
+      }
+    };
+
+    document.addEventListener('mousedown', handleClickOutside);
+    return () => {
+      document.removeEventListener('mousedown', handleClickOutside);
+    };
+  }, []);
+
+  useEffect(() => {
+    // Reset search term when navigating away from shop
+    if (!location.pathname.includes('/shop')) {
+      setLocalSearchTerm('');
+      setSearchTerm('');
+    }
+    if (location.pathname.includes('/shop') && localSearchTerm=='') {
+      navigate('/shop')
+    }
+  }, [location, setSearchTerm]);
+
+  const handleSearch = () => {
+    setSearchTerm(localSearchTerm);
+    navigate(`/shop?search=${encodeURIComponent(localSearchTerm)}`);
+  };
+
+  return (
+    <>
+      <nav className="bg-[#4A3C31] text-[#F5F2E9] p-4 w-full relative">
+        <div className="container mx-auto flex justify-between items-center">
+          <div className="flex items-center space-x-4">
+            <Menu className="cursor-pointer" onClick={() => setIsSideNavOpen(true)} />
+            <ShoppingCart className="cursor-pointer" onClick={() => setIsCartOpen(true)} />
+          </div>
+
+          <div className="flex-grow max-w-md mx-4">
+            <div className="relative">
+              <input
+                type="text"
+                placeholder="Search..."
+                className="w-full bg-[#F5F2E9] text-[#4A3C31] rounded-full py-2 px-4 focus:outline-none focus:ring-2 focus:ring-[#1A9D8F]"
+                onChange={(e) => {
+                  
+                  setLocalSearchTerm(e.target.value)
+                  handleSearch();
+                }}
+                onKeyDown={(e) => e.key === 'Enter' && handleSearch()}
+                value={localSearchTerm}
+              />
+              <Search
+                className="absolute right-3 top-1/2 transform -translate-y-1/2 text-[#4A3C31] cursor-pointer"
+                onClick={handleSearch}
+              />
+            </div>
+          </div>
+        </div>
+      </nav>
+
+      {/* Overlay */}
+      {isSideNavOpen && (
+        <div className="fixed inset-0 bg-black bg-opacity-50 z-40" onClick={() => setIsSideNavOpen(false)}></div>
+      )}
+
+      {/* Side Navbar */}
+      <div
+        ref={sideNavRef}
+        className={`fixed top-0 left-0 h-full w-64 bg-[#4A3C31] text-[#F5F2E9] transform transition-transform duration-300 ease-in-out z-50 ${
+          isSideNavOpen ? 'translate-x-0' : '-translate-x-full'
+        }`}
+      >
+        {/* Logo section */}
+        <div className="h-56 bg-[url('/logo.jfif')] bg-center bg-cover bg-no-repeat relative">
+          <X
+            className="absolute top-4 right-4 cursor-pointer text-[#F5F2E9] bg-[#4A3C31] rounded-full p-1"
+            onClick={() => setIsSideNavOpen(false)}
+          />
+        </div>
+
+        {/* Menu items */}
+        <ul className="mt-8 px-4">
+          <li className="mb-6">
+            <Link to="/welcome" className="flex items-center text-lg hover:text-[#1A9D8F]" onClick={() => setIsSideNavOpen(false)}>
+              <Home className="mr-4" size={24} />
+              Main Page
+            </Link>
+          </li>
+          <li className="mb-6">
+            <Link to="/shop" className="flex items-center text-lg hover:text-[#1A9D8F]" onClick={() => setIsSideNavOpen(false)}>
+              <ShoppingBag className="mr-4" size={24} />
+              Shop
+            </Link>
+          </li>
+        </ul>
+      </div>
+      <ShoppingCartSideNav 
+        isOpen={isCartOpen} 
+        setIsOpen={setIsCartOpen} 
+        cartItems={cartItems}
+        updateCartItem={updateCartItem}
+        removeCartItem={removeCartItem}
+        ref={cartNavRef}
+      />
+    </>
+  );
+};
+
+export default Nav;
