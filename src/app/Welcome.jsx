@@ -51,7 +51,7 @@ const Welcome = () => {
         <img
           src="welcomeassets/arm.png"
           alt="Arm"
-          className="w-[450px] mt-[-5rem] ml-[-20%] sm:w-[400px] h-auto max-w-none"
+          className="w-[450px]  ml-[-20%] sm:w-[400px] h-auto max-w-none"
         />
       </div>
 
@@ -60,14 +60,14 @@ const Welcome = () => {
         className={`
           absolute sm:top-[58%] top-[29%] left-1/2 transform -translate-y-[20rem]
           transition-transform duration-1000 ease-in-out
-          ${isSlidedBracelet ? 'sm:translate-x-[calc(50%-12rem)] -translate-x-[55%] sm:scale-[35%] scale-[9%] sm:mt-4 -mt-4' : 'translate-x-[1500%]'}
+          ${isSlidedBracelet ? 'sm:translate-x-[calc(50%-14rem)] -translate-x-[57%] sm:scale-[35%] scale-[9%] sm:mt-4 -mt-4' : 'translate-x-[1500%]'}
           z-10
         `}
       >
         <img
           src="welcomeassets/bracelet.png"
           alt="Bracelet"
-          className="w-[650px] mt-[-26.2rem] sm:w-44 h-auto max-w-none"
+          className="w-[650px] mt-[-29rem] sm:w-44 h-auto max-w-none"
         />
       </div>
       {/* New content */}
