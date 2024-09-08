@@ -1,34 +1,20 @@
 
 
-import React, { useState } from 'react';
+import React, { useState,useEffect } from 'react';
 import { BrowserRouter as Router, Route, Routes } from 'react-router-dom';
 import Nav from './app/Nav';
 import ProductDetail from './app/ProductDetail';
 import Shop from './app/Shop';
 import Welcome from './app/Welcome';
+import productsData from './products.json';
 
 function App() {
   const [cartItems, setCartItems] = useState([]);
   const [searchTerm, setSearchTerm] = useState('');
+  const [products, setProducts] = useState([]);
 
-  const products = [
-    { 
-      id: 1, 
-      name: 'Generic Collier homme - argent - chaine hip hop - strass - iced',
-      description: 'This stunning hip hop chain features a sleek silver design adorned with dazzling strass stones. The iced-out look provides a luxurious and eye-catching appearance, perfect for making a statement. Crafted with attention to detail, this necklace is an ideal accessory for those who appreciate bold and stylish jewelry.',
-      imageCount: 5,
-      folder: 'JCH',
-      price: '49.99 TND'
-    },
-    {
-      id: 2,
-      name: "Boucle D'oreilles - Sans perçage - Noir - Inoxydable",
-      description: "Ces élégantes boucles d'oreilles sans perçage sont le parfait accessoire pour ceux qui recherchent style et confort. Fabriquées en acier inoxydable noir de haute qualité, elles offrent une apparence sophistiquée sans nécessiter de trous dans les oreilles. Leur design unique permet une fixation sûre et confortable, les rendant idéales pour une utilisation quotidienne ou pour des occasions spéciales.",
-      imageCount: 3,
-      folder:'BDN',
-      price: '29.99 TND'
-    }
-  ];
+
+
 
   const addToCart = (product) => {
     setCartItems(prevItems => {
@@ -49,7 +35,9 @@ function App() {
       ).filter(item => item.quantity > 0)
     );
   };
-
+  useEffect(() => {
+    setProducts(productsData.products);
+  }, []);
   const removeCartItem = (id) => {
     setCartItems(prevItems => prevItems.filter(item => item.id !== id));
   };

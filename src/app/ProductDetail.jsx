@@ -40,14 +40,16 @@ const ProductDetail = ({ addToCart, products }) => {
             <ChevronRight size={24} />
           </button>
         </div>
-        <div className="w-full md:w-1/2">
-          <h1 className="text-3xl font-bold text-[#4A3C31] mb-4">{product.name}</h1>
-          <p className="text-2xl font-bold text-[#1A9D8F] mb-4">{product.price}</p>
-          <p className="text-lg text-[#4A3C31] mb-4">{product.description}</p>
+        <div className="w-full md:w-1/2 flex flex-col justify-between">
+          <div>
+            <h1 className="text-3xl font-bold text-[#4A3C31] mb-4">{product.name}</h1>
+            <p className="text-2xl font-bold text-[#1A9D8F] mb-4">{product.price}</p>
+            <p className="text-lg text-[#4A3C31] mb-4">{product.description}</p>
+          </div>
           
           <button
             onClick={() => addToCart(product)}
-            className="w-full bg-[#1A9D8F] text-white font-bold py-2 px-4 rounded focus:outline-none focus:shadow-outline hover:bg-[#157A6E]"
+            className="w-full bg-[#1A9D8F] text-white font-bold py-2 px-4 rounded focus:outline-none focus:shadow-outline hover:bg-[#157A6E] mt-auto"
           >
             Acheter
           </button>

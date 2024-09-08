@@ -36,36 +36,37 @@ const Welcome = () => {
         </div>
       </div>
 
-{/* Arm image */}
-<div
-  className={`
-    absolute top-1/4 ml-2 left-1/2 transform -translate-y-[16rem]
-    transition-transform duration-1000 ease-in-out
-    ${isSlided ? 'sm:-translate-x-[calc(50%)] -translate-x-1/2' : '-translate-x-[1500%]'}
-    sm:top-[40%] top-1/2
-  `}
->
-  <img
-    src="welcomeassets/arm.png"
-    alt="Arm"
-    className="w-[450px] mt-[-5rem] ml-[-20%] sm:w-[400px] h-auto max-w-none "
-  />
-</div>
+    {/* Arm image */}
+    <div
+        className={`
+          absolute top-1/4 left-1/2 transform -translate-y-[16rem]
+          transition-transform duration-1000 ease-in-out
+          ${isSlided ? 'sm:-translate-x-[calc(50%)] -translate-x-1/2' : '-translate-x-[1500%]'}
+          sm:top-[40%] top-1/2
+        `}
+      >
+        <img
+          src="welcomeassets/arm.png"
+          alt="Arm"
+          className="w-[450px] mt-[-5rem] ml-[-20%] sm:w-[400px] h-auto max-w-none"
+        />
+      </div>
 
-{/* Bracelet image */}
-<div
-  className={`
-    absolute sm:top-[57%] top-[29%] left-1/2 transform -translate-y-[20rem]
-    transition-transform duration-1000 ease-in-out
-    ${isSlided ? 'sm:translate-x-[calc(50%-12rem)] -translate-x-[55%] sm:scale-[35%] scale-[9%] sm:mt-4 -mt-4' : 'translate-x-[1500%]'}
-  `}
->
-  <img
-    src="welcomeassets/bracelet.png"
-    alt="Bracelet"
-    className="w-[640px] mt-[-25.5rem] sm:w-44 h-auto max-w-none"
-  />
-</div>
+      {/* Bracelet image */}
+      <div
+        className={`
+          absolute sm:top-[57%] top-[29%] left-1/2 transform -translate-y-[20rem]
+          transition-transform duration-1000 ease-in-out
+          ${isSlided ? 'sm:translate-x-[calc(50%-12rem)] -translate-x-[55%] sm:scale-[35%] scale-[9%] sm:mt-4 -mt-4' : 'translate-x-[1500%]'}
+          z-10
+        `}
+      >
+        <img
+          src="welcomeassets/bracelet.png"
+          alt="Bracelet"
+          className="w-[640px] mt-[-25.5rem] sm:w-44 h-auto max-w-none"
+        />
+      </div>
       {/* New content */}
       <div className={`relative pt-[60vh] pb-16 px-4 transition-opacity duration-1000 ${isContentVisible ? 'opacity-100' : 'opacity-0'}`}>
         <div className="max-w-4xl mx-auto bg-white bg-opacity-90 p-8 rounded-lg shadow-lg">
