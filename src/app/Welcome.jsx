@@ -60,7 +60,7 @@ const Welcome = () => {
         className={`
           absolute sm:top-[58%] top-[29%] left-1/2 transform -translate-y-[20rem]
           transition-transform duration-1000 ease-in-out
-          ${isSlidedBracelet ? 'sm:translate-x-[calc(50%-14rem)] -translate-x-[57%] sm:scale-[35%] scale-[10%] sm:mt-4 -mt-3' : 'translate-x-[1500%]'}
+          ${isSlidedBracelet ? 'sm:translate-x-[calc(50%-14rem)] -translate-x-[57%] sm:scale-[35%] scale-[10%] sm:mt-4 -mt-6' : 'translate-x-[1500%]'}
           z-10
         `}
       >
