@@ -47,7 +47,7 @@ const Welcome = () => {
         </div>
       </div>
       {/* Container for arm and bracelet */}
-      <div className="absolute top-[20%] left-[36%] transform -translate-x-1/2 flex items-center justify-center">
+      <div className="absolute sm:top-[20%] top-[15%] left-[36%] transform -translate-x-1/2 flex items-center justify-center">
         {/* Arm image */}
         <div
           className={`
