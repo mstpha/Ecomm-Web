@@ -39,29 +39,30 @@ const Welcome = () => {
         </div>
       </div>
 
-    {/* Arm image */}
-    <div
+      {/* Arm image */}
+      <div
         className={`
           absolute top-1/4 left-1/2 transform -translate-y-[16rem]
           transition-transform duration-1000 ease-in-out
           ${isSlidedArm ? 'sm:-translate-x-[calc(50%)] -translate-x-1/2' : '-translate-x-[1500%]'}
           sm:top-[40%] top-1/2
+          z-10
         `}
       >
         <img
           src="welcomeassets/arm.png"
           alt="Arm"
-          className="w-[450px]  ml-[-20%] sm:w-[400px] h-auto max-w-none"
+          className="w-[450px] ml-[-20%] sm:w-[400px] h-auto max-w-none"
         />
       </div>
 
       {/* Bracelet image */}
       <div
         className={`
-          absolute sm:top-[58%] top-[29%] left-1/2 transform -translate-y-[20rem]
+          absolute sm:top-[58%] top-[29.2%] left-1/2 transform -translate-y-[20rem]
           transition-transform duration-1000 ease-in-out
           ${isSlidedBracelet ? 'sm:translate-x-[calc(50%-14rem)] -translate-x-[57%] sm:scale-[35%] scale-[10%] sm:mt-4 -mt-6' : 'translate-x-[1500%]'}
-          z-10
+          z-20
         `}
       >
         <img
