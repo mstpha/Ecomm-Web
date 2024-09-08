@@ -2,17 +2,20 @@ import React, { useState, useEffect } from 'react';
 
 const Welcome = () => {
   const [isRotated, setIsRotated] = useState(false);
-  const [isSlided, setIsSlided] = useState(false);
+  const [isSlidedArm, setIsArmSlided] = useState(false);
+  const [isSlidedBracelet, setIsBraceletSlided] = useState(false);
   const [isContentVisible, setIsContentVisible] = useState(false);
 
   useEffect(() => {
     const rotateTimer = setTimeout(() => setIsRotated(true), 1000);
-    const slideTimer = setTimeout(() => setIsSlided(true), 2000);
-    const contentTimer = setTimeout(() => setIsContentVisible(true), 3000);
+    const slideArmTimer = setTimeout(() => setIsArmSlided(true), 2000);
+    const slideBraceletTimer = setTimeout(() => setIsBraceletSlided(true), 3000);
+    const contentTimer = setTimeout(() => setIsContentVisible(true), 4000);
 
     return () => {
       clearTimeout(rotateTimer);
-      clearTimeout(slideTimer);
+      clearTimeout(slideArmTimer);
+      clearTimeout(slideBraceletTimer);
       clearTimeout(contentTimer);
     };
   }, []);
@@ -41,7 +44,7 @@ const Welcome = () => {
         className={`
           absolute top-1/4 left-1/2 transform -translate-y-[16rem]
           transition-transform duration-1000 ease-in-out
-          ${isSlided ? 'sm:-translate-x-[calc(50%)] -translate-x-1/2' : '-translate-x-[1500%]'}
+          ${isSlidedArm ? 'sm:-translate-x-[calc(50%)] -translate-x-1/2' : '-translate-x-[1500%]'}
           sm:top-[40%] top-1/2
         `}
       >
@@ -57,14 +60,14 @@ const Welcome = () => {
         className={`
           absolute sm:top-[57%] top-[29%] left-1/2 transform -translate-y-[20rem]
           transition-transform duration-1000 ease-in-out
-          ${isSlided ? 'sm:translate-x-[calc(50%-12rem)] -translate-x-[55%] sm:scale-[35%] scale-[9%] sm:mt-4 -mt-4' : 'translate-x-[1500%]'}
+          ${isSlidedBracelet ? 'sm:translate-x-[calc(50%-12rem)] -translate-x-[55%] sm:scale-[35%] scale-[9%] sm:mt-4 -mt-4' : 'translate-x-[1500%]'}
           z-10
         `}
       >
         <img
           src="welcomeassets/bracelet.png"
           alt="Bracelet"
-          className="w-[640px] mt-[-25.5rem] sm:w-44 h-auto max-w-none"
+          className="w-[650px] mt-[-26.2rem] sm:w-44 h-auto max-w-none"
         />
       </div>
       {/* New content */}
