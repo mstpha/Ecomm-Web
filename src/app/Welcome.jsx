@@ -59,7 +59,7 @@ const Welcome = () => {
       {/* Bracelet image */}
       <div
         className={`
-          absolute sm:top-[58%] top-[29.4%] left-1/2 transform -translate-y-[20rem]
+          absolute sm:top-[58%] top-[29.5%] left-1/2 transform -translate-y-[20rem]
           transition-transform duration-1000 ease-in-out
           ${isSlidedBracelet ? 'sm:translate-x-[calc(50%-14rem)] -translate-x-[57%] sm:scale-[35%] scale-[10%] sm:mt-4 -mt-6' : 'translate-x-[1500%]'}
           z-20
