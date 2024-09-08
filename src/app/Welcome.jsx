@@ -68,7 +68,7 @@ const Welcome = () => {
         <img
           src="welcomeassets/bracelet.png"
           alt="Bracelet"
-          className="w-[648px] mt-[-29rem] sm:w-44 h-auto max-w-none"
+          className="w-[645px] mt-[-29rem] sm:w-44 h-auto max-w-none"
         />
       </div>
       {/* New content */}
