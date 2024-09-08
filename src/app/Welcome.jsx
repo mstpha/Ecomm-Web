@@ -21,7 +21,16 @@ const Welcome = () => {
   }, []);
 
   return (
-    <div className="relative w-full min-h-screen bg-[#F5F2E9] overflow-x-hidden">
+    <div className="relative w-full min-h-screen overflow-x-hidden">
+      {/* Background div */}
+      <div 
+  className="fixed inset-0 bg-cover bg-center bg-no-repeat"
+  style={{
+    backgroundImage: 'url("welcomeassets/background.png")',
+    filter: 'brightness(0.6)',
+    zIndex: -1
+  }}
+/>
       {/* Sign container */}
       <div className="absolute top-0 left-1/2 -translate-x-1/2 -translate-y-1/4">
         <div
@@ -71,7 +80,7 @@ const Welcome = () => {
       </div>
 
       {/* New content */}
-      <div className={`relative pt-[60vh] pb-16 px-4 transition-opacity duration-1000 ${isContentVisible ? 'opacity-100' : 'opacity-0'}`}>
+      <div className={`relative pt-[60vh] mt-[20vh] pb-16 px-4 transition-opacity duration-1000 ${isContentVisible ? 'opacity-100' : 'opacity-0'}`}>
         <div className="max-w-4xl mx-auto bg-white bg-opacity-90 p-8 rounded-lg shadow-lg">
           <h1 className="text-3xl font-bold text-[#4A3C31] mb-4">Bienvenue chez Bracelet Tunisie</h1>
           <p className="text-lg text-[#4A3C31] mb-6">Chez Bracelet Tunisie, nous croyons en plus que simplement vendre des produits – nous créons des expériences et construisons des relations durables avec nos clients.</p>
