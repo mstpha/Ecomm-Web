@@ -52,7 +52,7 @@ const Welcome = () => {
         <img
           src="welcomeassets/arm.png"
           alt="Arm"
-          className="w-[475px] ml-[-20%] sm:w-[400px] h-auto max-w-none"
+          className="w-[490px] ml-[-20%] sm:w-[400px] h-auto max-w-none"
         />
       </div>
 
