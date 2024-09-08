@@ -39,37 +39,41 @@ const Welcome = () => {
         </div>
       </div>
 
-      {/* Arm image */}
-      <div
-        className={`
-          absolute top-1/4 left-1/2 transform -translate-y-[16rem]
-          transition-transform duration-1000 ease-in-out
-          ${isSlidedArm ? 'sm:-translate-x-[calc(50%)] -translate-x-1/2' : '-translate-x-[1500%]'}
-          sm:top-[40%] top-1/2
-          z-10
-        `}
-      >
-        <img
-          src="welcomeassets/arm.png"
-          alt="Arm"
-          className="w-[450px] ml-[-20%] sm:w-[400px] h-auto max-w-none"
-        />
-      </div>
+      {/* Image container */}
+      <div className="relative w-full h-[60vh] overflow-hidden">
+        {/* Arm image */}
+        <div
+          className={`
+            absolute left-1/2 transform
+            transition-all duration-1000 ease-in-out
+            ${isSlidedArm ? 'sm:-translate-x-[calc(50%)] -translate-x-1/2 opacity-100' : '-translate-x-[150%] opacity-0'}
+            sm:top-[40%] top-[50%]
+            z-10
+          `}
+        >
+          <img
+            src="welcomeassets/arm.png"
+            alt="Arm"
+            className="w-[450px] ml-[-20%] sm:w-[400px] h-auto max-w-none"
+          />
+        </div>
 
-      {/* Bracelet image */}
-      <div
-        className={`
-          absolute sm:top-[58%] top-[29.45%] left-1/2 transform -translate-y-[20rem]
-          transition-transform duration-1000 ease-in-out
-          ${isSlidedBracelet ? 'sm:translate-x-[calc(50%-14rem)] -translate-x-[57%] sm:scale-[35%] scale-[10%] sm:mt-4 -mt-6' : 'translate-x-[1500%]'}
-          z-20
-        `}
-      >
-        <img
-          src="welcomeassets/bracelet.png"
-          alt="Bracelet"
-          className="w-[655px] mt-[-29rem] sm:w-44 h-auto max-w-none"
-        />
+        {/* Bracelet image */}
+        <div
+          className={`
+            absolute left-1/2 transform
+            transition-all duration-1000 ease-in-out
+            ${isSlidedBracelet ? 'sm:translate-x-[calc(50%-14rem)] -translate-x-[57%] opacity-100' : 'translate-x-[150%] opacity-0'}
+            sm:top-[58%] top-[29.45%]
+            z-20
+          `}
+        >
+          <img
+            src="welcomeassets/bracelet.png"
+            alt="Bracelet"
+            className="w-[655px] mt-[-29rem] sm:w-44 h-auto max-w-none sm:scale-[35%] scale-[10%]"
+          />
+        </div>
       </div>
       {/* New content */}
       <div className={`relative pt-[60vh] pb-16 px-4 transition-opacity duration-1000 ${isContentVisible ? 'opacity-100' : 'opacity-0'}`}>
