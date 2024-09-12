@@ -94,8 +94,7 @@ const ProductDetail = ({ addToCart, products }) => {
           <div>
             <h1 className="text-3xl font-bold text-[#4A3C31] mb-4">{product.name}</h1>
             <p className="text-2xl font-bold text-[#1A9D8F] mb-4">
-              {product.discount ? product.discount : product.price}
-              <span className='line-through ml-1 text-[0.8em]'>{product.discount ? product.price : null}</span>
+              {product.price}
              <br/> 6DT Livraison.
             </p>
             <p className="text-lg text-[#4A3C31] mb-4 font-serif leading-relaxed">{product.description}</p>
