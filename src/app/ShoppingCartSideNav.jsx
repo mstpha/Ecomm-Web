@@ -38,7 +38,7 @@ const ShoppingCartSideNav = forwardRef(({ isOpen, setIsOpen, cartItems, updateCa
         'service_rpfwwoe',
         'template_5i5u9zk',
         {
-          to_email: 'benmstphaadem@gmail.com',
+          to_email: 'ordersbracelettunisie@gmail.com',
           order_items: itemsList,
           customer_name: formData.fullName,
           customer_phone: formData.phoneNumber,
