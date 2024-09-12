@@ -52,7 +52,7 @@ const ProductDetail = ({ addToCart, products }) => {
           customer_name: formData.fullName,
           customer_phone: formData.phoneNumber,
           customer_address: formData.address,
-          total_price:(numericPrice * quantity).toFixed(2),
+          total_price:(numericPrice * quantity).toFixed(2)+6,
         },
         'T35n8dyVRSaLvgNsH'
       );
@@ -96,6 +96,7 @@ const ProductDetail = ({ addToCart, products }) => {
             <p className="text-2xl font-bold text-[#1A9D8F] mb-4">
               {product.discount ? product.discount : product.price}
               <span className='line-through ml-1 text-[0.8em]'>{product.discount ? product.price : null}</span>
+             <br/> 6DT Livraison.
             </p>
             <p className="text-lg text-[#4A3C31] mb-4 font-serif leading-relaxed">{product.description}</p>
             

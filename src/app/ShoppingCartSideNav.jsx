@@ -19,11 +19,13 @@ const ShoppingCartSideNav = forwardRef(({ isOpen, setIsOpen, cartItems, updateCa
   };
 
   const calculateTotal = () => {
-    return cartItems.reduce((total, item) => {
+    const subtotal = cartItems.reduce((total, item) => {
       const price = parsePrice(item.price);
       return total + price * item.quantity;
-    }, 0).toFixed(2);
+    }, 0);
+    return (subtotal + 6).toFixed(2); // Add 6 DT to the subtotal
   };
+
 
   const handleConfirm = async (e) => {
     e.preventDefault();
@@ -43,7 +45,7 @@ const ShoppingCartSideNav = forwardRef(({ isOpen, setIsOpen, cartItems, updateCa
           customer_name: formData.fullName,
           customer_phone: formData.phoneNumber,
           customer_address: formData.address,
-          total_price: calculateTotal(),
+          total_price: calculateTotal()+6,
         },
         'T35n8dyVRSaLvgNsH'
       );
@@ -103,7 +105,8 @@ const ShoppingCartSideNav = forwardRef(({ isOpen, setIsOpen, cartItems, updateCa
         </ul>
         <div className="sticky bottom-0 bg-[#4A3C31] p-4 border-t border-[#F5F2E9]">
           <div className="mb-2 text-xl font-bold">
-            Total: {calculateTotal()} TND
+            Total: {cartItems.length>0?calculateTotal():0} TND
+            
           </div>
           <button
             onClick={() => setShowConfirmModal(true)}
