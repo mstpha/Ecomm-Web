@@ -7,6 +7,10 @@ const Shop = ({ searchTerm, setSearchTerm }) => {
   const [items, setItems] = useState([]);
   const [sortedItems, setSortedItems] = useState([]);
   const [sortOrder, setSortOrder] = useState('none');
+  const [bracelets, setBracelets] = useState([]);
+  const [colliers, setColliers] = useState([]);
+  const [boucles, setBoucles] = useState([]);
+  const [selectedCategory, setSelectedCategory] = useState('');
 
   useEffect(() => {
     const params = new URLSearchParams(location.search);
@@ -17,13 +21,21 @@ const Shop = ({ searchTerm, setSearchTerm }) => {
   }, [location, setSearchTerm]);
 
   useEffect(() => {
-    setItems(productsData.products);
+    const it = productsData.products;
+    setItems(it);
+    setBracelets(it.filter(item => item.category === "bracelet"));
+    setBoucles(it.filter(item => item.category === "boucle"));
+    setColliers(it.filter(item => item.category === "collier"));
+    setSortedItems(it);
   }, []);
 
   useEffect(() => {
-    const filtered = items.filter(item => 
-      item.name.toLowerCase().includes(searchTerm.toLowerCase())
-    );
+    let filtered = items;
+    if (searchTerm) {
+      filtered = filtered.filter(item => 
+        item.name.toLowerCase().includes(searchTerm.toLowerCase())
+      );
+    }
     setSortedItems(filtered);
     setSortOrder('none');
   }, [items, searchTerm]);
@@ -46,34 +58,87 @@ const Shop = ({ searchTerm, setSearchTerm }) => {
   };
 
   const resetOrder = () => {
-    setSortedItems(items.filter(item => 
-      item.name.toLowerCase().includes(searchTerm.toLowerCase())
-    ));
+    let filtered = items;
+    if (searchTerm) {
+      filtered = filtered.filter(item => 
+        item.name.toLowerCase().includes(searchTerm.toLowerCase())
+      );
+    }
+    setSortedItems(filtered);
+    setSelectedCategory('');
     setSortOrder('none');
+  };
+
+  const handleCategoryChange = (e) => {
+    const category = e.target.value;
+    setSelectedCategory(category);
+    switch (category) {
+      case 'bracelet':
+        setSortedItems(bracelets);
+        break;
+      case 'collier':
+        setSortedItems(colliers);
+        break;
+      case 'boucle':
+        setSortedItems(boucles);
+        break;
+      default:
+        setSortedItems(items);
+    }
   };
 
   return (
     <div className="container mx-auto px-4 py-8">
       <h2 className="text-2xl font-bold text-[#4A3C31] mb-6">Shop</h2>
-      <div className="mb-4 space-x-2">
-        <button 
-          onClick={() => sortByPrice('asc')} 
-          className={`bg-[#1A9D8F] text-white font-bold py-2 px-4 rounded hover:bg-[#157A6E] ${sortOrder === 'asc' ? 'ring-2 ring-offset-2 ring-[#1A9D8F]' : ''}`}
+      <div className="mb-4 flex flex-wrap gap-4 items-center">
+        <div className="inline-flex rounded-md shadow-sm" role="group">
+          <button 
+            onClick={() => sortByPrice('asc')} 
+            className={`px-4 py-2 text-sm font-medium border border-[#1A9D8F] rounded-l-lg 
+              text-white bg-[#1A9D8F] 
+              hover:bg-white hover:text-[#1A9D8F] 
+              focus:outline-none focus:ring-2 focus:ring-[#1A9D8F] 
+              focus:text-white focus:text-[#1A9D8F] focus:bg-white 
+              focus:z-10 transition-colors duration-300
+              ${sortOrder === 'asc' ? '' : 'focus:text-[#1A9D8F] focus:bg-white'}`}
+          >
+            Low to High
+          </button>
+          <button 
+            onClick={() => sortByPrice('desc')} 
+            className={`px-4 py-2 text-sm font-medium border-t border-b border-[#1A9D8F] 
+              text-white bg-[#1A9D8F] 
+              hover:bg-white hover:text-[#1A9D8F] 
+              focus:outline-none focus:ring-2 focus:ring-[#1A9D8F] 
+              focus:text-white focus:text-[#1A9D8F] focus:bg-white 
+              focus:z-10 transition-colors duration-300
+              ${sortOrder === 'desc' ? '' : 'focus:text-[#1A9D8F] focus:bg-white'}`}
+          >
+            High to Low
+          </button>
+          <button 
+            onClick={resetOrder} 
+            className={`px-4 py-2 text-sm font-medium border border-[#1A9D8F] rounded-r-md 
+              text-white bg-[#1A9D8F] 
+              hover:bg-white hover:text-[#1A9D8F] 
+              focus:outline-none focus:ring-2 focus:ring-[#1A9D8F] 
+              focus:text-white focus:text-[#1A9D8F] focus:bg-white 
+              focus:z-10 transition-colors duration-300
+              ${sortOrder === 'none' ? '' : 'focus:text-[#1A9D8F] focus:bg-white'}`}
+          >
+            Reset
+          </button>
+        </div>
+        <select
+          value={selectedCategory}
+          onChange={handleCategoryChange}
+          className="block w-full sm:w-auto px-4 py-2 text-sm font-medium text-[#4A3C31] bg-white border border-[#1A9D8F] rounded-md shadow-sm focus:outline-none focus:ring-2 focus:ring-[#1A9D8F] focus:border-[#1A9D8F]"
         >
-          Sort by Price: Low to High
-        </button>
-        <button 
-          onClick={() => sortByPrice('desc')} 
-          className={`bg-[#1A9D8F] text-white font-bold py-2 px-4 rounded hover:bg-[#157A6E] ${sortOrder === 'desc' ? 'ring-2 ring-offset-2 ring-[#1A9D8F]' : ''}`}
-        >
-          Sort by Price: High to Low
-        </button>
-        <button 
-          onClick={resetOrder} 
-          className={`bg-[#4A3C31] text-white font-bold py-2 px-4 rounded hover:bg-[#3A2C21] ${sortOrder === 'none' ? 'ring-2 ring-offset-2 ring-[#4A3C31]' : ''}`}
-        >
-          Reset Order
-        </button>
+          <option value="">Tous les produits</option>
+          <option value="bracelet">Bracelet</option>
+          <option value="collier">Collier</option>
+          <option value="boucle">Boucle d'oreille</option>
+        </select>
       </div>
       <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 gap-6">
         {sortedItems.map((item) => (

@@ -26,7 +26,7 @@ const Welcome = () => {
       <div 
   className="fixed inset-0 bg-cover bg-center bg-no-repeat"
   style={{
-    backgroundImage: 'url("welcomeassets/background.png")',
+    backgroundImage: 'url("welcomeassets/background.webp")',
     filter: 'brightness(0.6)',
     zIndex: -1
   }}
@@ -40,7 +40,7 @@ const Welcome = () => {
           `}
         >
           <img
-            src="download.png"
+            src="download.webp"
             alt="Welcome sign"
             className="w-72 h-auto"
           />
@@ -57,7 +57,7 @@ const Welcome = () => {
           `}
         >
           <img
-            src="welcomeassets/arm.png"
+            src="welcomeassets/arm.webp"
             alt="Arm"
             className="w-[480px] h-auto max-w-none"
           />
@@ -72,7 +72,7 @@ const Welcome = () => {
           `}
         >
           <img
-            src="welcomeassets/bracelet.png"
+            src="welcomeassets/bracelet.webp"
             alt="Bracelet"
             className="w-32 h-auto max-w-none"
           />

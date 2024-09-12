@@ -1,22 +1,71 @@
-import React from 'react';
+import React, { useState } from 'react';
 import { useParams } from 'react-router-dom';
-import { ChevronLeft, ChevronRight } from 'lucide-react';
-import { useState } from 'react';
+import { ChevronLeft, ChevronRight, Truck, Shield, ThumbsUp, Plus, Minus } from 'lucide-react';
+import toast from 'react-hot-toast';
+import { Toaster } from 'react-hot-toast';
+import emailjs from 'emailjs-com';
+
 const ProductDetail = ({ addToCart, products }) => {
   const { id } = useParams();
   const [currentImageIndex, setCurrentImageIndex] = useState(0);
   const [slideDirection, setSlideDirection] = useState('');
-
+  const [showConfirmModal, setShowConfirmModal] = useState(false);
+  const [formData, setFormData] = useState({ fullName: '', phoneNumber: '', address: '' });
+  const [quantity, setQuantity] = useState(1);
+  const [confirmdisable,setConfirmDisable]=useState(false);
   const product = products.find(p => p.id === parseInt(id));
 
   const nextImage = () => {
     setSlideDirection('slide-left');
     setCurrentImageIndex((prevIndex) => (prevIndex + 1) % product.imageCount);
   };
-
+  const parsePrice = (priceString) => {
+    const numericPrice = priceString.replace(/[^\d.]/g, '');
+    return parseFloat(numericPrice);
+  };
   const prevImage = () => {
     setSlideDirection('slide-right');
     setCurrentImageIndex((prevIndex) => (prevIndex - 1 + product.imageCount) % product.imageCount);
+  };
+
+  const handleInputChange = (e) => {
+    const { name, value } = e.target;
+    setFormData({ ...formData, [name]: value });
+  };
+
+  const incrementQuantity = () => setQuantity(prev => prev + 1);
+  const decrementQuantity = () => setQuantity(prev => prev > 1 ? prev - 1 : 1);
+
+  const handleConfirm = async (e) => {
+    e.preventDefault();
+    setConfirmDisable(true);
+    const numericPrice = parsePrice(product.price);
+
+    const itemsList = `${product.name} x${quantity} prix: ${numericPrice.toFixed(2)} Total: ${(numericPrice * quantity).toFixed(2)}`;
+    try {
+      await emailjs.send(
+        'service_rpfwwoe',
+        'template_5i5u9zk',
+        {
+          to_email: 'benmstphaadem@gmail.com',
+          order_items: itemsList,
+          customer_name: formData.fullName,
+          customer_phone: formData.phoneNumber,
+          customer_address: formData.address,
+          total_price:(numericPrice * quantity).toFixed(2),
+        },
+        'T35n8dyVRSaLvgNsH'
+      );
+      setFormData({ fullName: '', phoneNumber: '', address: '' })
+      setQuantity(1);
+      setConfirmDisable(false);
+      setShowConfirmModal(false);
+      toast.success("Commande confirmée avec succès!");
+    } catch (error) {
+      setConfirmDisable(false);
+      console.error('Failed to send email:', error);
+      toast.error('Erreur lors de la confirmation de la commande. Veuillez réessayer.');
+    }
   };
 
   if (!product) {
@@ -24,7 +73,8 @@ const ProductDetail = ({ addToCart, products }) => {
   }
 
   return (
-    <div className="container mx-auto px-4 py-8">
+    <div className="container mx-auto px-4 py-8 bg-[#F5F5F5]">
+      <Toaster/>
       <div className="flex flex-col md:flex-row gap-8">
         <div className="relative w-full md:w-1/2 overflow-hidden">
           <img 
@@ -43,18 +93,108 @@ const ProductDetail = ({ addToCart, products }) => {
         <div className="w-full md:w-1/2 flex flex-col justify-between">
           <div>
             <h1 className="text-3xl font-bold text-[#4A3C31] mb-4">{product.name}</h1>
-            <p className="text-2xl font-bold text-[#1A9D8F] mb-4">{product.price}</p>
-            <p className="text-lg text-[#4A3C31] mb-4">{product.description}</p>
+            <p className="text-2xl font-bold text-[#1A9D8F] mb-4">
+              {product.discount ? product.discount : product.price}
+              <span className='line-through ml-1 text-[0.8em]'>{product.discount ? product.price : null}</span>
+            </p>
+            <p className="text-lg text-[#4A3C31] mb-4 font-serif leading-relaxed">{product.description}</p>
+            
+            <div className="flex items-center mb-4">
+              <span className="mr-4 text-lg font-medium">Quantité:</span>
+              <button onClick={decrementQuantity} className="bg-[#1A9D8F] text-white rounded-full p-1">
+                <Minus size={20} />
+              </button>
+              <span className="mx-4 text-xl font-bold">{quantity}</span>
+              <button onClick={incrementQuantity} className="bg-[#1A9D8F] text-white rounded-full p-1">
+                <Plus size={20} />
+              </button>
+            </div>
+            
+            <div className="flex justify-between items-center mt-8 mb-8">
+              <div className="flex flex-col items-center">
+                <Truck size={48} className="text-[#1A9D8F] mb-3" />
+                <p className="text-base text-center font-medium max-w-[120px]">Livraison rapide 48 heures</p>
+              </div>
+              <div className="flex flex-col items-center">
+                <Shield size={48} className="text-[#1A9D8F] mb-3" />
+                <p className="text-base text-center font-medium max-w-[120px]">Qualité assurée</p>
+              </div>
+              <div className="flex flex-col items-center">
+                <ThumbsUp size={48} className="text-[#1A9D8F] mb-3" />
+                <p className="text-base text-center font-medium max-w-[120px]">Satisfaction garantie</p>
+              </div>
+            </div>
           </div>
-          
-          <button
-            onClick={() => addToCart(product)}
-            className="w-full bg-[#1A9D8F] text-white font-bold py-2 px-4 rounded focus:outline-none focus:shadow-outline hover:bg-[#157A6E] mt-auto"
-          >
-            Acheter
-          </button>
+          <div>
+            <button
+              onClick={() => setShowConfirmModal(true)}
+              className="w-full bg-orange-500 text-white font-bold py-2 px-4 rounded focus:outline-none focus:shadow-outline hover:bg-orange-600 mb-2"
+            >
+              Acheter maintenant
+            </button>
+            <button
+  onClick={() => addToCart(product, quantity)}
+  className="w-full bg-[#1A9D8F] text-white font-bold py-2 px-4 rounded focus:outline-none focus:shadow-outline hover:bg-[#157A6E]"
+>
+  Ajouter au panier
+</button>
+          </div>
         </div>
       </div>
+      
+      
+      
+      {showConfirmModal && (
+        <div className="fixed inset-0 bg-black bg-opacity-50 flex justify-center items-center z-50">
+          <div className="bg-white p-6 rounded-lg max-w-sm w-11/12">
+            <h2 className="text-xl font-bold mb-3">Confirmer la commande</h2>
+            <form onSubmit={handleConfirm}>
+              <input
+                type="text"
+                name="fullName"
+                placeholder="Nom complet"
+                value={formData.fullName}
+                onChange={handleInputChange}
+                className="mb-2 w-full p-2 border rounded"
+                required
+              />
+              <input
+                type="tel"
+                name="phoneNumber"
+                placeholder="Numéro de téléphone"
+                value={formData.phoneNumber}
+                onChange={handleInputChange}
+                className="mb-2 w-full p-2 border rounded"
+                required
+              />
+              <textarea
+                name="address"
+                placeholder="Adresse"
+                value={formData.address}
+                onChange={handleInputChange}
+                className="mb-2 w-full p-2 border rounded"
+                required
+              />
+              <div className="flex justify-end">
+                <button
+                  type="button"
+                  onClick={() => setShowConfirmModal(false)}
+                  className="mr-2 px-4 py-2 bg-gray-300 rounded"
+                >
+                  Annuler
+                </button>
+                <button
+                  type="submit"
+                  className="px-4 py-2 bg-[#1A9D8F] text-white rounded"
+                  disabled={confirmdisable}
+                >
+                  Confirmer
+                </button>
+              </div>
+            </form>
+          </div>
+        </div>
+      )}
     </div>
   );
 };

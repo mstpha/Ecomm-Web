@@ -1,19 +1,38 @@
 import React, { useState, forwardRef } from 'react';
-import { X, Plus, Minus } from 'lucide-react';
+import { X, Plus, Minus, ShoppingCart } from 'lucide-react';
 import emailjs from 'emailjs-com';
+import { toast } from 'react-hot-toast';
+
+const parsePrice = (priceString) => {
+  const numericPrice = priceString.replace(/[^\d.]/g, '');
+  return parseFloat(numericPrice);
+};
 
 const ShoppingCartSideNav = forwardRef(({ isOpen, setIsOpen, cartItems, updateCartItem, removeCartItem }, ref) => {
   const [showConfirmModal, setShowConfirmModal] = useState(false);
   const [formData, setFormData] = useState({ fullName: '', phoneNumber: '', address: '' });
+  const [isSubmitting, setIsSubmitting] = useState(false);
 
   const handleInputChange = (e) => {
     const { name, value } = e.target;
     setFormData({ ...formData, [name]: value });
   };
 
+  const calculateTotal = () => {
+    return cartItems.reduce((total, item) => {
+      const price = parsePrice(item.price);
+      return total + price * item.quantity;
+    }, 0).toFixed(2);
+  };
+
   const handleConfirm = async (e) => {
     e.preventDefault();
-    const itemsList = cartItems?.map(item => `${item.name} x${item.quantity} prix: ${item.price} x${item.quantity}=${item.price*item.quantity} `).join('\n');
+    setIsSubmitting(true);
+    const itemsList = cartItems.map(item => {
+      const price = parsePrice(item.price);
+      return `${item.name} x${item.quantity} prix: ${price.toFixed(2)} Total: ${(price * item.quantity).toFixed(2)}`;
+    }).join('\n');
+
     try {
       await emailjs.send(
         'service_rpfwwoe',
@@ -24,16 +43,20 @@ const ShoppingCartSideNav = forwardRef(({ isOpen, setIsOpen, cartItems, updateCa
           customer_name: formData.fullName,
           customer_phone: formData.phoneNumber,
           customer_address: formData.address,
+          total_price: calculateTotal(),
         },
         'T35n8dyVRSaLvgNsH'
       );
-      alert('Commande confirmée!');
+      cartItems.forEach(item => removeCartItem(item.id));
+      setFormData({ fullName: '', phoneNumber: '', address: '' });
       setShowConfirmModal(false);
       setIsOpen(false);
-      // Clear cart here
+      toast.success("Commande confirmée avec succès!");
     } catch (error) {
       console.error('Failed to send email:', error);
-      alert('Erreur lors de la confirmation de la commande. Veuillez réessayer.');
+      toast.error('Erreur lors de la confirmation de la commande. Veuillez réessayer.');
+    } finally {
+      setIsSubmitting(false);
     }
   };
 
@@ -41,43 +64,61 @@ const ShoppingCartSideNav = forwardRef(({ isOpen, setIsOpen, cartItems, updateCa
     <>
       <div
         ref={ref}
-        className={`fixed top-0 right-0 h-full w-64 bg-[#4A3C31] text-[#F5F2E9] transform transition-transform duration-300 ease-in-out z-50 ${
+        className={`fixed top-0 right-0 h-full w-80 bg-[#4A3C31] text-[#F5F2E9] transform transition-transform duration-300 ease-in-out z-50 ${
           isOpen ? 'translate-x-0' : 'translate-x-full'
-        }`}
+        } overflow-y-auto`}
       >
-        <X
-          className="absolute top-4 right-4 cursor-pointer"
-          onClick={() => setIsOpen(false)}
-        />
-        <h2 className="text-2xl font-bold p-4">Panier</h2>
-        <ul className="mt-8 px-4">
+        <div className="sticky top-0 bg-[#4A3C31] z-10 p-4 flex justify-between items-center border-b border-[#F5F2E9]">
+          <h2 className="text-2xl font-bold flex items-center">
+            <ShoppingCart className="mr-2" /> Panier
+          </h2>
+          <X
+            className="cursor-pointer hover:text-[#1A9D8F] transition-colors"
+            onClick={() => setIsOpen(false)}
+          />
+        </div>
+        <ul className="mt-4 px-4">
           {cartItems?.map((item) => (
-            <li key={item.id} className="mb-4 flex items-center justify-between">
-              <span>{item.name}</span>
-              <div className="flex items-center">
-                <button onClick={() => updateCartItem(item.id, item.quantity - 1)}>
-                  <Minus size={16} />
-                </button>
-                <span className="mx-2">{item.quantity}</span>
-                <button onClick={() => updateCartItem(item.id, item.quantity + 1)}>
-                  <Plus size={16} />
+            <li key={item.id} className="mb-4 p-2 bg-[#5B4D3D] rounded-lg">
+              <div className="flex justify-between items-center mb-2">
+                <span className="font-medium">{item.name}</span>
+                <span className="text-[#1A9D8F]">{item.price}</span>
+              </div>
+              <div className="flex items-center justify-between">
+                <div className="flex items-center bg-[#4A3C31] rounded-full">
+                  <button onClick={() => updateCartItem(item.id, item.quantity - 1)} className="p-1 hover:bg-[#3A2C21] rounded-l-full">
+                    <Minus size={16} />
+                  </button>
+                  <span className="mx-2 min-w-[20px] text-center">{item.quantity}</span>
+                  <button onClick={() => updateCartItem(item.id, item.quantity + 1)} className="p-1 hover:bg-[#3A2C21] rounded-r-full">
+                    <Plus size={16} />
+                  </button>
+                </div>
+                <button onClick={() => removeCartItem(item.id)} className="text-red-500 hover:text-red-700">
+                  Supprimer
                 </button>
               </div>
             </li>
           ))}
         </ul>
-        <button
-          onClick={() => setShowConfirmModal(true)}
-          className="absolute bottom-4 left-4 right-4 bg-[#1A9D8F] text-white font-bold py-2 px-4 rounded"
-        >
-          Confirmer
-        </button>
+        <div className="sticky bottom-0 bg-[#4A3C31] p-4 border-t border-[#F5F2E9]">
+          <div className="mb-2 text-xl font-bold">
+            Total: {calculateTotal()} TND
+          </div>
+          <button
+            onClick={() => setShowConfirmModal(true)}
+            className="w-full bg-[#1A9D8F] text-white font-bold py-2 px-4 rounded hover:bg-[#158275] transition-colors"
+            disabled={cartItems.length === 0}
+          >
+            Confirmer la commande
+          </button>
+        </div>
       </div>
 
       {showConfirmModal && (
         <div className="fixed inset-0 bg-black bg-opacity-50 flex justify-center items-center z-50">
-          <div className="bg-white p-6 rounded-lg max-w-sm w-11/12">
-            <h2 className="text-xl font-bold mb-3">Confirmer la commande</h2>
+          <div className="bg-white p-6 rounded-lg max-w-md w-11/12">
+            <h2 className="text-2xl font-bold mb-4 text-[#4A3C31]">Confirmer la commande</h2>
             <form onSubmit={handleConfirm}>
               <input
                 type="text"
@@ -85,7 +126,7 @@ const ShoppingCartSideNav = forwardRef(({ isOpen, setIsOpen, cartItems, updateCa
                 placeholder="Nom complet"
                 value={formData.fullName}
                 onChange={handleInputChange}
-                className="mb-2 w-full p-2 border rounded"
+                className="mb-3 w-full p-2 border border-gray-300 rounded focus:outline-none focus:ring-2 focus:ring-[#1A9D8F]"
                 required
               />
               <input
@@ -94,7 +135,7 @@ const ShoppingCartSideNav = forwardRef(({ isOpen, setIsOpen, cartItems, updateCa
                 placeholder="Numéro de téléphone"
                 value={formData.phoneNumber}
                 onChange={handleInputChange}
-                className="mb-2 w-full p-2 border rounded"
+                className="mb-3 w-full p-2 border border-gray-300 rounded focus:outline-none focus:ring-2 focus:ring-[#1A9D8F]"
                 required
               />
               <textarea
@@ -102,22 +143,23 @@ const ShoppingCartSideNav = forwardRef(({ isOpen, setIsOpen, cartItems, updateCa
                 placeholder="Adresse"
                 value={formData.address}
                 onChange={handleInputChange}
-                className="mb-2 w-full p-2 border rounded"
+                className="mb-3 w-full p-2 border border-gray-300 rounded focus:outline-none focus:ring-2 focus:ring-[#1A9D8F]"
                 required
               />
               <div className="flex justify-end">
                 <button
                   type="button"
                   onClick={() => setShowConfirmModal(false)}
-                  className="mr-2 px-4 py-2 bg-gray-300 rounded"
+                  className="mr-2 px-4 py-2 bg-gray-300 text-gray-700 rounded hover:bg-gray-400 transition-colors"
                 >
                   Annuler
                 </button>
                 <button
                   type="submit"
-                  className="px-4 py-2 bg-[#1A9D8F] text-white rounded"
+                  className="px-4 py-2 bg-[#1A9D8F] text-white rounded hover:bg-[#158275] transition-colors"
+                  disabled={isSubmitting}
                 >
-                  Confirmer
+                  {isSubmitting ? 'Confirmation...' : 'Confirmer'}
                 </button>
               </div>
             </form>

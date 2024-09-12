@@ -1,15 +1,16 @@
 import React, { useState, useRef, useEffect } from 'react';
 import { Menu, ShoppingCart, Search, X, Home, ShoppingBag } from 'lucide-react';
-import { Link, useNavigate } from 'react-router-dom';
+import { Link, useNavigate, useLocation } from 'react-router-dom';
 import ShoppingCartSideNav from './ShoppingCartSideNav';
-const Nav = ({ setSearchTerm, cartItems, updateCartItem, removeCartItem }) => {
+
+const Nav = ({ setSearchTerm,clearCartItems, cartItems, updateCartItem, removeCartItem }) => {
   const [isSideNavOpen, setIsSideNavOpen] = useState(false);
   const [localSearchTerm, setLocalSearchTerm] = useState('');
   const [isCartOpen, setIsCartOpen] = useState(false);
   const cartNavRef = useRef(null);
-
   const sideNavRef = useRef(null);
   const navigate = useNavigate();
+  const location = useLocation();
 
   useEffect(() => {
     const handleClickOutside = (event) => {
@@ -25,19 +26,29 @@ const Nav = ({ setSearchTerm, cartItems, updateCartItem, removeCartItem }) => {
   }, []);
 
   useEffect(() => {
-    // Reset search term when navigating away from shop
+    const params = new URLSearchParams(location.search);
+    const search = params.get('search');
     if (!location.pathname.includes('/shop')) {
       setLocalSearchTerm('');
       setSearchTerm('');
-    }
-    if (location.pathname.includes('/shop') && localSearchTerm=='') {
-      navigate('/shop')
+    } else if (search) {
+      setLocalSearchTerm(search);
+      setSearchTerm(search);
     }
   }, [location, setSearchTerm]);
 
   const handleSearch = () => {
     setSearchTerm(localSearchTerm);
-    navigate(`/shop?search=${encodeURIComponent(localSearchTerm)}`);
+    if (localSearchTerm) {
+      navigate(`/shop?search=${encodeURIComponent(localSearchTerm)}`);
+    } else {
+      navigate('/shop');
+    }
+  };
+
+  const handleSearchChange = (e) => {
+    const newSearchTerm = e.target.value;
+    setLocalSearchTerm(newSearchTerm);
   };
 
   return (
@@ -55,11 +66,7 @@ const Nav = ({ setSearchTerm, cartItems, updateCartItem, removeCartItem }) => {
                 type="text"
                 placeholder="Search..."
                 className="w-full bg-[#F5F2E9] text-[#4A3C31] rounded-full py-2 px-4 focus:outline-none focus:ring-2 focus:ring-[#1A9D8F]"
-                onChange={(e) => {
-                  
-                  setLocalSearchTerm(e.target.value)
-                  handleSearch();
-                }}
+                onChange={handleSearchChange}
                 onKeyDown={(e) => e.key === 'Enter' && handleSearch()}
                 value={localSearchTerm}
               />
@@ -71,6 +78,7 @@ const Nav = ({ setSearchTerm, cartItems, updateCartItem, removeCartItem }) => {
           </div>
         </div>
       </nav>
+
 
       {/* Overlay */}
       {isSideNavOpen && (
@@ -114,6 +122,7 @@ const Nav = ({ setSearchTerm, cartItems, updateCartItem, removeCartItem }) => {
         cartItems={cartItems}
         updateCartItem={updateCartItem}
         removeCartItem={removeCartItem}
+        clearCartItems={clearCartItems}
         ref={cartNavRef}
       />
     </>

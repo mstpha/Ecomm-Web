@@ -8,7 +8,7 @@
         "folder": "JCH",
         "price": "99.00TND",
         "discount":"75.00TND",
-        "category":""
+        "category":"collier"
       },
       {
         "id": 2,
@@ -18,7 +18,7 @@
         "folder": "BDN",
         "price": "23.00 TND",
         "discount":"20.00TND",
-        "category":""
+        "category":"boucle"
         },
       {
         "id":3,
@@ -28,7 +28,7 @@
         "folder":"JCB",
         "price":"65TND",
         "discount":"44.00TND",
-        "category":""
+        "category":"collier"
       },
       {
         "id":4,
@@ -36,9 +36,8 @@
         "description":"Collier en grains de café pour homme et femme, bijoux fantaisie, acier inoxydable, bicolore, largeur 4.5mm",
         "imageCount":6,
         "folder":"GCHC",
-        "price":"38.00TND"
-       ,
-"category":""
+        "price":"38.00TND",
+        "category":"collier"
 },
        {
         "id":5,
@@ -47,9 +46,8 @@
         "imageCount":4,
         "folder":"BDS",
         "price":"23.00 TND",
-        "discount":"20.00TND"
-       ,
-"category":""
+        "discount":"20.00TND",
+        "category":"boucle"
 },
        {
         "id":6,
@@ -57,9 +55,8 @@
         "description":"Bracelets magnétiques pour Couple, 2 pièces/ensemble, en acier inoxydable, breloque, chaînes cubaines simples, serrure à clé, bijoux, cadeaux Bracelet de perles en pierre naturelle, ensemble de2 pièces, pour amoureux, aimant, Distance,Couple, Yoga, amitié, bijoux saint-valentin, 2023Idée Cadeaux",
         "imageCount":4,
         "folder":"GBC",
-        "price":"55.00TND"
-       ,
-"category":""
+        "price":"55.00TND",
+        "category":"bracelet"
 },
        {
         "id":7,
@@ -67,9 +64,8 @@
         "description":"Bracelet Couple Distance Bracelet de distance pour couple, classique, pierre naturelle, blanc et noir, 2 pièces/ensemble, perlée, pour hommes, femmes meilleur ami, tendance",
         "imageCount":4,
         "folder":"BBD",
-        "price":"49.00TND"
-       ,
-"category":""
+        "price":"49.00TND",
+        "category":"bracelet"
 },
        {
         "id":8,
@@ -77,9 +73,8 @@
         "description":"Bracelet en acier inoxydable pour hommes , bijoux de famille,bijoux de fête, accessoires cadeaux",
         "imageCount":2,
         "folder":"BHA",
-        "price":"33.00TND"
-       ,
-"category":""
+        "price":"33.00TND",
+        "category":"bracelet"
 },
        {
         "id":9,
@@ -88,9 +83,8 @@
         "imageCount":3,
         "folder":"GCS",
         "price":"65.00TND",
-        "discount":"44.00TND"
-       ,
-"category":""
+        "discount":"44.00TND",
+        "category":"collier"
 },
        {
         "id":10,
@@ -99,9 +93,8 @@
         "imageCount":4,
         "folder":"GBH",
         "price":"75.00TND",
-        "discount":"55.00TND"
-       ,
-"category":""
+        "discount":"55.00TND",
+        "category":"bracelet"
 },
        {
         "id":11,
@@ -110,9 +103,8 @@
         "imageCount":8,
         "folder":"GCB",
         "price":"65.00TND",
-        "discount":"44.00TND"
-       ,
-"category":""
+        "discount":"44.00TND",
+        "category":"collier"
 },
        {
         "id":12,
