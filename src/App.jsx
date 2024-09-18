@@ -7,7 +7,7 @@ import Welcome from './app/Welcome';
 import productsData from './products.json';
 import toast from 'react-hot-toast';
 import { Toaster } from 'react-hot-toast';
-
+import Footer from './Footer';
 function App() {
   const [cartItems, setCartItems] = useState([]);
   const [searchTerm, setSearchTerm] = useState('');
@@ -69,6 +69,7 @@ function App() {
         />
         <Route path="/welcome" element={<Welcome />} />
       </Routes>
+      <Footer/>
     </Router>
   );
 }

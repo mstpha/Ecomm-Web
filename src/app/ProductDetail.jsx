@@ -4,6 +4,7 @@ import { ChevronLeft, ChevronRight, Truck, Shield, ThumbsUp, Plus, Minus } from 
 import toast from 'react-hot-toast';
 import { Toaster } from 'react-hot-toast';
 import emailjs from 'emailjs-com';
+import Suggestions from './Suggestions';
 
 const ProductDetail = ({ addToCart, products }) => {
   const { id } = useParams();
@@ -14,7 +15,17 @@ const ProductDetail = ({ addToCart, products }) => {
   const [quantity, setQuantity] = useState(1);
   const [confirmdisable,setConfirmDisable]=useState(false);
   const product = products.find(p => p.id === parseInt(id));
+  const suggestions = products.filter(item=>item.category===product.category);
+  function shuffleArray(array) {
+    for (let i = array.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [array[i], array[j]] = [array[j], array[i]];
+    }
+    return array;
+}
 
+  const psug=shuffleArray(suggestions);
+  
   const nextImage = () => {
     setSlideDirection('slide-left');
     setCurrentImageIndex((prevIndex) => (prevIndex + 1) % product.imageCount);
@@ -94,7 +105,7 @@ const ProductDetail = ({ addToCart, products }) => {
           <div>
             <h1 className="text-3xl font-bold text-[#4A3C31] mb-4">{product.name}</h1>
             <p className="text-2xl font-bold text-[#1A9D8F] mb-4">
-              {product.price}
+              {product.price }
              <br/> 6DT Livraison.
             </p>
             <p className="text-lg text-[#4A3C31] mb-4 font-serif leading-relaxed">{product.description}</p>
@@ -195,6 +206,8 @@ const ProductDetail = ({ addToCart, products }) => {
           </div>
         </div>
       )}
+    <Suggestions suggestions={psug.slice(0, 5)} />
+
     </div>
   );
 };
