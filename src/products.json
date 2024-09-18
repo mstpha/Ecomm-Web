@@ -1,149 +1,31 @@
 {
-    "products": [
-      { 
-        "id": 1, 
-        "name": "Generic Collier homme - argent - chaine hip hop - strass - iced",
-        "description": "Collier Hip Hop Iced Out Bling pour hommes et femmes, broche cubaine, bijoux à maillons en biscuits pavés, tour de cou, 12mmNous utilisons AAA + Cubic Zirconia pour nousassurer que nos bijoux brillent davantage à un prixraisonnable. Et en utilisant un placage en or 18carats, il n'est pas facile de s'estomper, pour vousfournir un collier brillant et lisse, qui ne transformerapas votre cou en vert![Type de produit]: Bracelet à chaîne cubaine blingbling glacé[Matériaux de base]: alliage de zinc + strass dequalité AAA[Largeur]: 12 mmTaille: 60 cm",
-        "imageCount": 5,
-        "folder": "JCH",
-        "price": "99.00TND",
-        "discount":"75.00TND",
-        "category":"collier"
-      },
-      {
-        "id": 2,
-        "name": "Boucle D'oreilles - Sans perçage - Noir - Inoxydable",
-        "description":"Boucles d'oreilles sans perçage pour hommes, 1 paire, en acier inoxydable, à Clip, manchette, noir Faux boucles d'oreilles à Clip pour hommes , boucle d'oreille, Clip , street pop, punk, bijoux",
-        "imageCount": 3,
-        "folder": "BDN",
-        "price": "23.00 TND",
-        "discount":"20.00TND",
-        "category":"boucle"
-        },
-      {
-        "id":3,
-        "name":"Generic Collier & Bracelet homme - argent - Acier Inoxydable",
-        "description":"Ensemble de bijoux en acier inoxydable pour hommes, collier et bracelet, cadeaux de fête sympas, livraison directe, prix bas, mode, 8mm",
-        "imageCount":5,
-        "folder":"JCB",
-        "price":"65TND",
-        "discount":"44.00TND",
-        "category":"collier"
-      },
-      {
-        "id":4,
-        "name":"Generic Collier homme - Collier Graine de café - Inoxydable - Argent",
-        "description":"Collier en grains de café pour homme et femme, bijoux fantaisie, acier inoxydable, bicolore, largeur 4.5mm",
-        "imageCount":6,
-        "folder":"GCHC",
-        "price":"38.00TND",
-        "category":"collier"
-},
-       {
-        "id":5,
-        "name":"Boucle D’oreilles - Sans perçage - Argent - Inoxydable",
-        "description":"Boucles d'oreilles sans perçage pour hommes, 1 paire, en acier inoxydable, à Clip, manchette, argent Faux boucles d'oreilles à Clip pour hommes , boucle d'oreille, Clip , street pop, punk, bijoux",
-        "imageCount":4,
-        "folder":"BDS",
-        "price":"23.00 TND",
-        "discount":"20.00TND",
-        "category":"boucle"
-},
-       {
-        "id":6,
-        "name":"Generic Bracelet Couple - magnétique - Acier Inoxydable - aimant - Cadeaux",
-        "description":"Bracelets magnétiques pour Couple, 2 pièces/ensemble, en acier inoxydable, breloque, chaînes cubaines simples, serrure à clé, bijoux, cadeaux Bracelet de perles en pierre naturelle, ensemble de2 pièces, pour amoureux, aimant, Distance,Couple, Yoga, amitié, bijoux saint-valentin, 2023Idée Cadeaux",
-        "imageCount":4,
-        "folder":"GBC",
-        "price":"55.00TND",
-        "category":"bracelet"
-},
-       {
-        "id":7,
-        "name":"Bracelets Bracelet Distance - Bracelet Couple - Femme & Homme",
-        "description":"Bracelet Couple Distance Bracelet de distance pour couple, classique, pierre naturelle, blanc et noir, 2 pièces/ensemble, perlée, pour hommes, femmes meilleur ami, tendance",
-        "imageCount":4,
-        "folder":"BBD",
-        "price":"49.00TND",
-        "category":"bracelet"
-},
-       {
-        "id":8,
-        "name":"Bracelet Homme - Acier inoxydable - Gold - Cadeaux",
-        "description":"Bracelet en acier inoxydable pour hommes , bijoux de famille,bijoux de fête, accessoires cadeaux",
-        "imageCount":2,
-        "folder":"BHA",
-        "price":"33.00TND",
-        "category":"bracelet"
-},
-       {
-        "id":9,
-        "name":"Generic Collier Swiss - Inoxydable - Collier - Argent - Bracelet - Homme",
-        "description":"Ensemble collier et bracelet en acier inoxydable pour hommes, chaîne cubaine, bijoux hip hop rock, mode, offre spéciale, largeur 8mm",
-        "imageCount":3,
-        "folder":"GCS",
-        "price":"65.00TND",
-        "discount":"44.00TND",
-        "category":"collier"
-},
-       {
-        "id":10,
-        "name":"Generic Bracelet homme - Argent - chaine hip hop - strass - iced",
-        "description":"Bracelet Hip Hop Iced Out Bling pour hommes, broche cubaine, bijoux à maillons en biscuits pavés, tour de cou, 12mmNous utilisons AAA + Cubic Zirconia pour nousassurer que nos bijoux brillent davantage à un prixraisonnable. Et en utilisant un placage en or 18carats, il n'est pas facile de s'estomper, pour vousfournir un collier brillant et lisse, qui ne transformerapas votre cou en vert![Type de produit]: Bracelet à chaîne cubaine blingbling glacé[Matériaux de base]: alliage de zinc + strass dequalité AAA[Largeur]: 12 mm",
-        "imageCount":4,
-        "folder":"GBH",
-        "price":"75.00TND",
-        "discount":"55.00TND",
-        "category":"bracelet"
-},
-       {
-        "id":11,
-        "name":"Generic Collier & Bracelet homme - argent - Acier Inoxydable",
-        "description":"Ensemble de bijoux en acier inoxydable pour hommes, collier et bracelet, cadeaux de fête sympas, livraison directe, prix bas, mode, 8mm",
-        "imageCount":8,
-        "folder":"GCB",
-        "price":"65.00TND",
-        "discount":"44.00TND",
-        "category":"collier"
-},
-       {
-        "id":12,
-        "name":"Generic Collier homme - Collier Torsadé - acier Inoxydable - Argent",
-        "description":"Collier Long en acier inoxydable pour homme, cordon torsadé minimaliste, disponible en couleur or, couleur argent",
-        "imageCount":2,
-        "folder":"GCH",
-        "price":"49.00TND",
-        "discount":"35.00TND"
-       ,
-"category":""
-},
-       {
-        "id":13,
-        "name":"Generic Bracelet Homme - Inoxydable - Gold - de Luxe - Cadeau",
-        "description":"Bracelet de luxe en acier inoxydable pour hommes, couleur or, 20cm, bijoux à boucle, cadeau pour lui",
-        "imageCount":2,
-        "folder":"GBHG",
-        "price":"43.00TND"
-       ,
-"category":""
-},
-       {
-        "id":14,
-        "name":"Generic Bracelet homme - Bracelet Graine de café - Inoxydable - Argent",
-        "description":"Bracelet en grains de café pour homme et femme, bijoux fantaisie, acier inoxydable, bicolore, largeur 4.5mm",
-        "imageCount":1,
-        "folder":"GBHB",
-        "price":"28.00TND"
-       ,
-"category":""
-},
-       {
-        "id":15,
-        "name":"Generic Bracelet Couple - aimant - magnétique - Acier Inoxydable - Couple - Cadeaux",
-        "description":"Bracelet de couple en acier inoxydable, ensemble de2 pièces, pour amoureux, aimant, Distance,Couple, Yoga, amitié, bijoux saint-valentin, 2023Bracelet de perles en pierre naturelle, ensemble de2 pièces, pour amoureux, aimant, Distance,Couple, Yoga, amitié, bijoux saint-valentin, 2023Idée Cadeaux",
-        "imageCount":3,
-        "folder":"GBCA",
-        "price":"49.00TND"
-       }
-    ]
+"products": [ 
+  {
+    "id": 1,
+    "name": "Collier Bracelet strass argent ",
+    "description": "Collier Bracelet strass argent ",
+    "imageCount": 6,
+    "folder": "CBSA",
+    "price": "130.00 TND",
+    "category": "collier"
+  },
+  {
+    "id": 2,
+    "name": "Collier Bracelet Strass Doré ",
+    "description": "Collier Bracelet Strass Doré",
+    "imageCount": 6,
+    "folder": "CBSD",
+    "price": "130.00 TND",
+    "category": "collier"
+  },
+  {
+    "id": 3,
+    "name": "Collier bracelet cartier argent ",
+    "description": "Collier bracelet cartier argent ",
+    "imageCount": 1,
+    "folder": "CBCA",
+    "price": "44.00 TND",
+    "category": "collier"
   }
+]
+}

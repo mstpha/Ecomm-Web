@@ -48,30 +48,34 @@ function App() {
   };
   return (
     <Router>
-      <Toaster />
-      <Nav 
-        setSearchTerm={setSearchTerm} 
-        cartItems={cartItems} 
-        updateCartItem={updateCartItem} 
-        removeCartItem={removeCartItem} 
-        clearCartItems={clearCartItems}
-      />
-      
-      <Routes>
-        <Route path="/" element={<Welcome />} />
-        <Route 
-          path="/shop" 
-          element={<Shop searchTerm={searchTerm} setSearchTerm={setSearchTerm} />} 
+      <div className="flex flex-col min-h-screen">
+        <Toaster />
+        <Nav 
+          setSearchTerm={setSearchTerm} 
+          cartItems={cartItems} 
+          updateCartItem={updateCartItem} 
+          removeCartItem={removeCartItem} 
+          clearCartItems={clearCartItems}
         />
-        <Route 
-          path="/product/:id" 
-          element={<ProductDetail addToCart={addToCart} products={products} />} 
-        />
-        <Route path="/welcome" element={<Welcome />} />
-      </Routes>
-      <Footer/>
+        
+        <main className="flex-grow">
+          <Routes>
+            <Route path="/" element={<Welcome />} />
+            <Route 
+              path="/shop" 
+              element={<Shop searchTerm={searchTerm} setSearchTerm={setSearchTerm} />} 
+            />
+            <Route 
+              path="/product/:id" 
+              element={<ProductDetail addToCart={addToCart} products={products} />} 
+            />
+            <Route path="/welcome" element={<Welcome />} />
+          </Routes>
+        </main>
+
+        <Footer />
+      </div>
     </Router>
   );
 }
-
 export default App;

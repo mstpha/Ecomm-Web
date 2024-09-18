@@ -12,7 +12,7 @@ const Suggestions = ({ suggestions }) => {
         {suggestions.map((item) => (
           <div key={item.id} className="bg-white rounded-lg shadow-md overflow-hidden transition-transform duration-300 hover:scale-105">
             <img 
-              src={`/${item.folder}/1.jpg`} 
+              src={`/${item.folder}/1.webp`} 
               alt={item.name} 
               className="w-full h-48 object-cover"
             />

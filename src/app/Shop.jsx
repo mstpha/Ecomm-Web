@@ -10,6 +10,7 @@ const Shop = ({ searchTerm, setSearchTerm }) => {
   const [bracelets, setBracelets] = useState([]);
   const [colliers, setColliers] = useState([]);
   const [boucles, setBoucles] = useState([]);
+  const [casquette, setCasquettes] = useState([]);
   const [selectedCategory, setSelectedCategory] = useState('');
 
   useEffect(() => {
@@ -26,6 +27,7 @@ const Shop = ({ searchTerm, setSearchTerm }) => {
     setBracelets(it.filter(item => item.category === "bracelet"));
     setBoucles(it.filter(item => item.category === "boucle"));
     setColliers(it.filter(item => item.category === "collier"));
+    setCasquettes(it.filter(item => item.category === "casquette"));
     setSortedItems(it);
   }, []);
 
@@ -81,6 +83,9 @@ const Shop = ({ searchTerm, setSearchTerm }) => {
         break;
       case 'boucle':
         setSortedItems(boucles);
+        break;      
+      case 'casquette':
+        setSortedItems(casquette);
         break;
       default:
         setSortedItems(items);
@@ -138,13 +143,14 @@ const Shop = ({ searchTerm, setSearchTerm }) => {
           <option value="bracelet">Bracelet</option>
           <option value="collier">Collier</option>
           <option value="boucle">Boucle d'oreille</option>
+          <option value="casquette">Casquette</option>
         </select>
       </div>
       <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 gap-6">
         {sortedItems.map((item) => (
           <Link to={`/product/${item.id}`} key={item.id} className="bg-white rounded-lg shadow-md overflow-hidden flex flex-col">
             <div className="h-48 flex items-center justify-center overflow-hidden">
-              <img src={`/${item.folder}/1.jpg`} alt={item.name} className="w-full h-full object-cover" />
+              <img src={`/${item.folder}/1.webp`} alt={item.name} className="w-full h-full object-cover" />
             </div>
             <div className="p-4 flex flex-col flex-grow">
               <h3 className="text-lg font-semibold text-[#4A3C31] mb-2 line-clamp-2">{item.name}</h3>

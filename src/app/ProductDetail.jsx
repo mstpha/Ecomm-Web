@@ -89,7 +89,7 @@ const ProductDetail = ({ addToCart, products }) => {
       <div className="flex flex-col md:flex-row gap-8">
         <div className="relative w-full md:w-1/2 overflow-hidden">
           <img 
-            src={`/${product.folder}/${currentImageIndex + 1}.jpg`} 
+            src={`/${product.folder}/${currentImageIndex + 1}.webp`} 
             alt={product.name} 
             className={`w-full h-auto transition-transform duration-300 ${slideDirection}`}
             onAnimationEnd={() => setSlideDirection('')}
