@@ -22,9 +22,10 @@ const ShopItem = ({ item, truncateDescription }) => {
         setCurrentImage(1);
       }
     }, [hovered, item.imageCount]);
-    const handleImageClick = (e) => {
+    const preventDefaultBehavior = (e) => {
         e.preventDefault();
         e.stopPropagation();
+        return false;
       };
     return (
       <Link to={`/product/${item.id}`} className="bg-white rounded-lg shadow-md overflow-hidden flex flex-col">
@@ -39,9 +40,17 @@ const ShopItem = ({ item, truncateDescription }) => {
           <img
             src={`/${item.folder}/${currentImage}.webp`}
             alt={item.name}
-            onClick={handleImageClick}
-
-            className="w-full h-full object-fit"
+            className="w-full h-full object-fit select-none"
+            onContextMenu={preventDefaultBehavior}
+            onTouchStart={preventDefaultBehavior}
+            style={{
+              WebkitTouchCallout: 'none',
+              WebkitUserSelect: 'none',
+              KhtmlUserSelect: 'none',
+              MozUserSelect: 'none',
+              msUserSelect: 'none',
+              userSelect: 'none',
+            }}
           />
         </div>
         <div className="p-4 flex flex-col flex-grow">
