@@ -1,6 +1,6 @@
 import React from 'react';
 import { ShoppingCart } from 'lucide-react';
-import ShopItem from './ShopItem';
+import ShopItemsug from './ShopItemsug';
 
 const Suggestions = ({ suggestions }) => {
   const truncateDescription = (description, maxLength = 60) => {
@@ -15,7 +15,7 @@ const Suggestions = ({ suggestions }) => {
       </div>
       <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-4">
         {suggestions.map((item) => (
-          <ShopItem key={item.id} item={item} truncateDescription={truncateDescription} />
+          <ShopItemsug key={item.id} item={item} truncateDescription={truncateDescription} />
         ))}
       </div>
     </div>

@@ -2,7 +2,7 @@ import React, { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 
 
-const ShopItem = ({ item, truncateDescription }) => {
+const ShopItemsug = ({ item, truncateDescription }) => {
     const [hovered, setHovered] = useState(false);
     const [currentImage, setCurrentImage] = useState(1);
   
@@ -47,4 +47,4 @@ const ShopItem = ({ item, truncateDescription }) => {
       </Link>
     );
   };
-  export default ShopItem;
+  export default ShopItemsug;
