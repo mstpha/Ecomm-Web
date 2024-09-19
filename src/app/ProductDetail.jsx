@@ -70,7 +70,7 @@ const ProductDetail = ({ addToCart, products }) => {
           customer_name: formData.fullName,
           customer_phone: formData.phoneNumber,
           customer_address: formData.address,
-          total_price:(numericPrice * quantity).toFixed(2)+6,
+          total_price:((numericPrice * quantity)+6).toFixed(2),
         },
         'T35n8dyVRSaLvgNsH'
       );
