@@ -29,6 +29,8 @@ const ShopItemsug = ({ item, truncateDescription }) => {
           className="h-48 flex items-center justify-center overflow-hidden"
           onMouseEnter={() => setHovered(true)}
           onMouseLeave={() => setHovered(false)}
+          onTouchStart={()=> setHovered(true)}
+          onTouchEnd={()=>setHovered(false)}
         >
           <img
             src={`/${item.folder}/${currentImage}.webp`}
