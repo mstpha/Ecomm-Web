@@ -18,6 +18,9 @@ const ProductDetail = ({ addToCart, products }) => {
   const product = products.find(p => p.id === parseInt(id));
   let suggestions=[];
   useEffect(()=>{
+
+    window.scrollTo(0, 0);
+
     suggestions = products.filter(item=>item.category===product.category);
     function shuffleArray(array) {
       for (let i = array.length - 1; i > 0; i--) {
