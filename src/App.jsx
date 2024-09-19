@@ -8,6 +8,7 @@ import productsData from './products.json';
 import toast from 'react-hot-toast';
 import { Toaster } from 'react-hot-toast';
 import Footer from './Footer';
+
 function App() {
   const [cartItems, setCartItems] = useState([]);
   const [searchTerm, setSearchTerm] = useState('');
@@ -43,9 +44,11 @@ function App() {
   const removeCartItem = (id) => {
     setCartItems(prevItems => prevItems.filter(item => item.id !== id));
   };
-  const clearCartItems = ()=>{
+
+  const clearCartItems = () => {
     setCartItems([]);
   };
+
   return (
     <Router>
       <div className="flex flex-col min-h-screen">
@@ -61,15 +64,19 @@ function App() {
         <main className="flex-grow">
           <Routes>
             <Route path="/" element={<Welcome />} />
+            <Route path="/welcome" element={<Welcome />} />
             <Route 
               path="/shop" 
-              element={<Shop searchTerm={searchTerm} setSearchTerm={setSearchTerm} />} 
+              element={<Shop searchTerm={searchTerm} setSearchTerm={setSearchTerm} products={products} />} 
+            />
+            <Route 
+              path="/shop/:gender/:category" 
+              element={<Shop searchTerm={searchTerm} setSearchTerm={setSearchTerm} products={products} />} 
             />
             <Route 
               path="/product/:id" 
               element={<ProductDetail addToCart={addToCart} products={products} />} 
             />
-            <Route path="/welcome" element={<Welcome />} />
           </Routes>
         </main>
 
@@ -78,4 +85,5 @@ function App() {
     </Router>
   );
 }
+
 export default App;

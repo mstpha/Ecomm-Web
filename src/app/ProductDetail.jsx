@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import { useParams } from 'react-router-dom';
 import { ChevronLeft, ChevronRight, Truck, Shield, ThumbsUp, Plus, Minus } from 'lucide-react';
 import toast from 'react-hot-toast';
@@ -14,18 +14,22 @@ const ProductDetail = ({ addToCart, products }) => {
   const [formData, setFormData] = useState({ fullName: '', phoneNumber: '', address: '' });
   const [quantity, setQuantity] = useState(1);
   const [confirmdisable,setConfirmDisable]=useState(false);
+  const [psug,setPsug]=useState([]);
   const product = products.find(p => p.id === parseInt(id));
-  const suggestions = products.filter(item=>item.category===product.category);
-  function shuffleArray(array) {
-    for (let i = array.length - 1; i > 0; i--) {
-        const j = Math.floor(Math.random() * (i + 1));
-        [array[i], array[j]] = [array[j], array[i]];
-    }
-    return array;
-}
-
-  const psug=shuffleArray(suggestions);
+  let suggestions=[];
+  useEffect(()=>{
+    suggestions = products.filter(item=>item.category===product.category);
+    function shuffleArray(array) {
+      for (let i = array.length - 1; i > 0; i--) {
+          const j = Math.floor(Math.random() * (i + 1));
+          [array[i], array[j]] = [array[j], array[i]];
+      }
+      return array;
+     }
   
+    setPsug(shuffleArray(suggestions));
+    
+  },[product])
   const nextImage = () => {
     setSlideDirection('slide-left');
     setCurrentImageIndex((prevIndex) => (prevIndex + 1) % product.imageCount);

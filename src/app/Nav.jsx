@@ -1,13 +1,16 @@
 import React, { useState, useRef, useEffect } from 'react';
-import { Menu, ShoppingCart, Search, X, Home, ShoppingBag } from 'lucide-react';
+import { Menu, ShoppingCart, Search, X, Home, ShoppingBag, ChevronDown, ChevronRight } from 'lucide-react';
 import { Link, useNavigate, useLocation } from 'react-router-dom';
 import ShoppingCartSideNav from './ShoppingCartSideNav';
 
-const Nav = ({ setSearchTerm,clearCartItems, cartItems, updateCartItem, removeCartItem }) => {
+const Nav = ({ setSearchTerm, clearCartItems, cartItems, updateCartItem, removeCartItem }) => {
   const [isSideNavOpen, setIsSideNavOpen] = useState(false);
   const [localSearchTerm, setLocalSearchTerm] = useState('');
   const [isCartOpen, setIsCartOpen] = useState(false);
   const cartNavRef = useRef(null);
+  const [isShopExpanded, setIsShopExpanded] = useState(false);
+  const [isHommeExpanded, setIsHommeExpanded] = useState(false);
+
   const sideNavRef = useRef(null);
   const navigate = useNavigate();
   const location = useLocation();
@@ -46,6 +49,17 @@ const Nav = ({ setSearchTerm,clearCartItems, cartItems, updateCartItem, removeCa
     }
   };
 
+  const toggleShopExpanded = () => {
+    setIsShopExpanded(!isShopExpanded);
+    if (!isShopExpanded) {
+      setIsHommeExpanded(false);
+    }
+  };
+
+  const toggleHommeExpanded = () => {
+    setIsHommeExpanded(!isHommeExpanded);
+  };
+
   const handleSearchChange = (e) => {
     const newSearchTerm = e.target.value;
     setLocalSearchTerm(newSearchTerm);
@@ -79,7 +93,6 @@ const Nav = ({ setSearchTerm,clearCartItems, cartItems, updateCartItem, removeCa
         </div>
       </nav>
 
-
       {/* Overlay */}
       {isSideNavOpen && (
         <div className="fixed inset-0 bg-black bg-opacity-50 z-40" onClick={() => setIsSideNavOpen(false)}></div>
@@ -109,10 +122,51 @@ const Nav = ({ setSearchTerm,clearCartItems, cartItems, updateCartItem, removeCa
             </Link>
           </li>
           <li className="mb-6">
-            <Link to="/shop" className="flex items-center text-lg hover:text-[#1A9D8F]" onClick={() => setIsSideNavOpen(false)}>
+            <div
+              className="flex items-center text-lg hover:text-[#1A9D8F] cursor-pointer transition-colors duration-300"
+              onClick={toggleShopExpanded}
+            >
               <ShoppingBag className="mr-4" size={24} />
               Shop
-            </Link>
+              {isShopExpanded ? (
+                <ChevronDown className="ml-2" size={20} />
+              ) : (
+                <ChevronRight className="ml-2" size={20} />
+              )}
+            </div>
+            {isShopExpanded && (
+              <ul className="mt-4 ml-4 bg-[#3A2C21] rounded-md p-3">
+                <li className="my-2">
+                  <div
+                    className="flex items-center text-md hover:text-[#1A9D8F] cursor-pointer transition-colors duration-300"
+                    onClick={toggleHommeExpanded}
+                  >
+                    {isHommeExpanded ? (
+                      <ChevronDown className="mr-2" size={20} />
+                    ) : (
+                      <ChevronRight className="mr-2" size={20} />
+                    )}
+                    Homme
+                  </div>
+                  {isHommeExpanded && (
+                    <ul className="mt-2 ml-4 space-y-2">
+                      {['Bracelet', 'Casquette', 'Collier', 'Boucle'].map((item) => (
+                        <li key={item}>
+                          <Link
+                            to={`/shop/homme/${item.toLowerCase()}`}
+                            className="text-sm hover:text-[#1A9D8F] block py-1 px-2 ml-4 rounded transition-colors duration-300 hover:bg-[#4A3C31]"
+                            onClick={() => setIsSideNavOpen(false)}
+                          >
+                            {item}
+                          </Link>
+                        </li>
+                      ))}
+                    </ul>
+                  )}
+                </li>
+                {/* Femme section can be added here in the future */}
+              </ul>
+            )}
           </li>
         </ul>
       </div>
