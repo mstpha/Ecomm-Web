@@ -22,7 +22,10 @@ const ShopItem = ({ item, truncateDescription }) => {
         setCurrentImage(1);
       }
     }, [hovered, item.imageCount]);
-  
+    const handleImageClick = (e) => {
+        e.preventDefault();
+        e.stopPropagation();
+      };
     return (
       <Link to={`/product/${item.id}`} className="bg-white rounded-lg shadow-md overflow-hidden flex flex-col">
         <div 
@@ -36,6 +39,8 @@ const ShopItem = ({ item, truncateDescription }) => {
           <img
             src={`/${item.folder}/${currentImage}.webp`}
             alt={item.name}
+            onClick={handleImageClick}
+
             className="w-full h-full object-fit"
           />
         </div>
