@@ -8,6 +8,7 @@ import productsData from './products.json';
 import toast from 'react-hot-toast';
 import { Toaster } from 'react-hot-toast';
 import Footer from './Footer';
+import { Analytics } from '@vercel/analytics/react';
 
 function App() {
   const [cartItems, setCartItems] = useState([]);
@@ -53,6 +54,7 @@ function App() {
     <Router>
       <div className="flex flex-col min-h-screen">
         <Toaster />
+
         <Nav 
           setSearchTerm={setSearchTerm} 
           cartItems={cartItems} 
@@ -81,6 +83,8 @@ function App() {
         </main>
 
         <Footer />
+        <Analytics />
+
       </div>
     </Router>
   );
