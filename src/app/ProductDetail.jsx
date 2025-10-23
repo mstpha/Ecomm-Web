@@ -60,30 +60,7 @@ const ProductDetail = ({ addToCart, products }) => {
     const numericPrice = parsePrice(product.price);
 
     const itemsList = `${product.name} x${quantity} prix: ${numericPrice.toFixed(2)} Total: ${(numericPrice * quantity).toFixed(2)}`;
-    try {
-      await emailjs.send(
-        'service_rpfwwoe',
-        'template_5i5u9zk',
-        {
-          to_email: 'ordersbracelettunisie@gmail.com',
-          order_items: itemsList,
-          customer_name: formData.fullName,
-          customer_phone: formData.phoneNumber,
-          customer_address: formData.address,
-          total_price:((numericPrice * quantity)+6).toFixed(2),
-        },
-        'T35n8dyVRSaLvgNsH'
-      );
-      setFormData({ fullName: '', phoneNumber: '', address: '' })
-      setQuantity(1);
-      setConfirmDisable(false);
-      setShowConfirmModal(false);
-      toast.success("Commande confirmée avec succès!");
-    } catch (error) {
-      setConfirmDisable(false);
-      console.error('Failed to send email:', error);
-      toast.error('Erreur lors de la confirmation de la commande. Veuillez réessayer.');
-    }
+
   };
 
   if (!product) {

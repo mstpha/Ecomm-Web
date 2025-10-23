@@ -1,10 +1,12 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useContext } from 'react';
+import { UserContext } from '../userContext';
 
 const Welcome = () => {
   const [isRotated, setIsRotated] = useState(false);
   const [isSlidedArm, setIsArmSlided] = useState(false);
   const [isSlidedBracelet, setIsBraceletSlided] = useState(false);
   const [isContentVisible, setIsContentVisible] = useState(false);
+  const { user, logout, loading } = useContext(UserContext);
 
   useEffect(() => {
     const rotateTimer = setTimeout(() => setIsRotated(true), 1000);
@@ -82,7 +84,7 @@ const Welcome = () => {
       {/* New content */}
       <div className={`relative pt-[60vh] mt-[20vh] pb-16 px-4 transition-opacity duration-1000 ${isContentVisible ? 'opacity-100' : 'opacity-0'}`}>
         <div className="max-w-4xl mx-auto bg-white bg-opacity-90 p-8 rounded-lg shadow-lg">
-          <h1 className="text-3xl font-bold text-[#4A3C31] mb-4">Bienvenue chez Bracelet Tunisie</h1>
+          <h1 className="text-3xl font-bold text-[#4A3C31] mb-4">Bienvenue <span className='text-[#1A9D8F]'>{user.fullName}</span> chez Bracelet Tunisie</h1>
           <p className="text-lg text-[#4A3C31] mb-6">Chez Bracelet Tunisie, nous croyons en plus que simplement vendre des produits – nous créons des expériences et construisons des relations durables avec nos clients.</p>
           
           <h2 className="text-2xl font-semibold text-[#4A3C31] mb-4">Notre Engagement envers Vous</h2>

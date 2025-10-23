@@ -7,7 +7,7 @@
     "imageCount": 5,
     "folder": "1",
     "gender":"homme",
-    "price": "130.00 TND",
+    "price": "130.00",
     "category": "collier"
   },
   {
@@ -17,7 +17,7 @@
     "imageCount": 5,    
     "gender":"homme",
     "folder": "2",
-    "price": "130.00 TND",
+    "price": "130.00",
     "category": "collier"
   },
   {
@@ -27,7 +27,7 @@
     "imageCount": 1,
     "folder": "3",
     "gender":"homme",
-    "price": "44.00 TND",
+    "price": "44.00",
     "category": "collier"
   },
   {
@@ -37,7 +37,7 @@
     "imageCount": 2,
     "folder": "4",
     "gender":"homme",
-    "price": "44.00 TND",
+    "price": "44.00",
     "category": "collier"
   },
   {
@@ -47,7 +47,7 @@
     "imageCount": 1,
     "gender":"homme",
     "folder": "5",
-    "price": "54.00 TND",
+    "price": "54.00",
     "category": "collier"
   },
   {
@@ -57,7 +57,7 @@
     "imageCount": 2,
     "gender":"homme",
     "folder": "6",
-    "price": "39.00 TND",
+    "price": "39.00",
     "category": "collier"
   },
   {
@@ -67,7 +67,7 @@
     "imageCount": 2,
     "gender":"homme",
     "folder": "7",
-    "price": "44.00 TND",
+    "price": "44.00",
     "category": "collier"
   },
   {
@@ -77,7 +77,7 @@
     "imageCount": 2,
     "gender":"homme",
     "folder": "8",
-    "price": "39.00 TND",
+    "price": "39.00",
     "category": "collier"
   },
   {
@@ -87,7 +87,7 @@
     "imageCount": 6,
     "gender":"homme",
     "folder": "9",
-    "price": "39.00 TND",
+    "price": "39.00",
     "category": "collier"
   },
   {
@@ -97,7 +97,7 @@
     "imageCount": 8,
     "gender":"homme",
     "folder": "10",
-    "price": "39.00 TND",
+    "price": "39.00",
     "category": "collier"
   },
   {
@@ -107,7 +107,7 @@
     "imageCount": 2,
     "gender":"homme",
     "folder": "11",
-    "price": "29.00 TND",
+    "price": "29.00",
     "category": "collier"
   },
   {
@@ -117,7 +117,7 @@
     "imageCount": 5,
     "gender":"homme",
     "folder": "12",
-    "price": "29.00 TND",
+    "price": "29.00",
     "category": "collier"
   },
   {
@@ -127,7 +127,7 @@
     "imageCount": 2,
     "gender":"homme",
     "folder": "13",
-    "price": "190.00 TND",
+    "price": "190.00",
     "category": "collier"
   },
   {
@@ -137,7 +137,7 @@
     "imageCount": 1,
     "gender":"homme",
     "folder": "14",
-    "price": "190.00 TND",
+    "price": "190.00",
     "category": "collier"
   },
   {
@@ -147,7 +147,7 @@
     "imageCount": 1,
     "gender":"homme",
     "folder": "15",
-    "price": "75.00 TND",
+    "price": "75.00",
     "category": "collier"
   },
   {
@@ -157,7 +157,7 @@
     "imageCount": 2,
     "folder": "16",
     "gender":"homme",
-    "price": "75.00 TND",
+    "price": "75.00",
     "category": "collier"
   },
   {
@@ -167,7 +167,7 @@
     "imageCount": 4,
     "folder": "17",
     "gender":"homme",
-    "price": "39.00 TND",
+    "price": "39.00",
     "category": "collier"
   },
   {
@@ -177,7 +177,7 @@
     "imageCount": 3,
     "folder": "18",
     "gender":"homme",
-    "price": "25.00 TND",
+    "price": "25.00",
     "category": "bracelet"
   },
   {
@@ -187,7 +187,7 @@
     "imageCount": 5,
     "gender":"homme",
     "folder": "19",
-    "price": "25.00 TND",
+    "price": "25.00",
     "category": "bracelet"
   },
   {
@@ -197,7 +197,7 @@
     "imageCount": 2,
     "gender":"homme",
     "folder": "20",
-    "price": "39.00 TND",
+    "price": "39.00",
     "category": "collier"
   },
   {
@@ -207,7 +207,7 @@
     "imageCount": 2,
     "folder": "21",
     "gender":"homme",
-    "price": "39.00 TND",
+    "price": "39.00",
     "category": "collier"
   },
   {
@@ -217,7 +217,7 @@
     "imageCount": 4,
     "gender":"homme",
     "folder": "22",
-    "price": "39.00 TND",
+    "price": "39.00",
     "category": "collier"
   },
   {
@@ -227,7 +227,7 @@
     "imageCount": 1,
     "gender":"homme",
     "folder": "23",
-    "price": "25.00 TND",
+    "price": "25.00",
     "category": "bracelet"
   },
   {
@@ -237,7 +237,7 @@
     "imageCount": 1,
     "gender":"homme",
     "folder": "24",
-    "price": "39.00 TND",
+    "price": "39.00",
     "category": "collier"
   },
   {
@@ -247,7 +247,7 @@
     "imageCount": 1,
     "gender":"homme",
     "folder": "25",
-    "price": "39.00 TND",
+    "price": "39.00",
     "category": "collier"
   },
   {
@@ -257,7 +257,7 @@
     "imageCount": 1,
     "gender":"homme",
     "folder": "26",
-    "price": "39.00 TND",
+    "price": "39.00",
     "category": "collier"
   },
   {
@@ -267,7 +267,7 @@
     "imageCount": 2,
     "gender":"homme",
     "folder": "27",
-    "price": "55.00 TND",
+    "price": "55.00",
     "category": "bracelet"
   },
   {
@@ -277,7 +277,7 @@
     "imageCount": 1,
     "gender":"homme",
     "folder": "28",
-    "price": "55.00 TND",
+    "price": "55.00",
     "category": "bracelet"
   },
   {
@@ -287,7 +287,7 @@
     "imageCount": 4,
     "gender":"homme",
     "folder": "29",
-    "price": "25.00 TND",
+    "price": "25.00",
     "category": "bracelet"
   }
 ]

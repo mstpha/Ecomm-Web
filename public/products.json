@@ -5,7 +5,7 @@
     "description": "Collier Bracelet strass argent ",
     "imageCount": 6,
     "folder": "1",
-    "price": "130.00 TND",
+    "price": "130.00",
     "category": "collier"
   },
   {
@@ -14,7 +14,7 @@
     "description": "Collier Bracelet Strass Doré",
     "imageCount": 6,
     "folder": "2",
-    "price": "130.00 TND",
+    "price": "130.00",
     "category": "collier"
   },
   {
@@ -23,7 +23,7 @@
     "description": "Collier bracelet cartier argent ",
     "imageCount": 1,
     "folder": "3",
-    "price": "44.00 TND",
+    "price": "44.00",
     "category": "collier"
   },
   {
@@ -32,7 +32,7 @@
     "description": "Collier bracelet cartier doré pour homme ",
     "imageCount": 2,
     "folder": "4",
-    "price": "44.00 TND",
+    "price": "44.00",
     "category": "collier"
   },
   {
@@ -41,7 +41,7 @@
     "description": "Collier bracelet grain café ",
     "imageCount": 1,
     "folder": "5",
-    "price": "54.00 TND",
+    "price": "54.00",
     "category": "collier"
   },
   {
@@ -50,7 +50,7 @@
     "description": "collier homme doré",
     "imageCount": 2,
     "folder": "6",
-    "price": "39.00 TND",
+    "price": "39.00",
     "category": "collier"
   },
   {
@@ -59,7 +59,7 @@
     "description": "collier bracelet swiss argent",
     "imageCount": 2,
     "folder": "7",
-    "price": "44.00 TND",
+    "price": "44.00",
     "category": "collier"
   },
   {
@@ -68,7 +68,7 @@
     "description": "Collier swiss argent",
     "imageCount": 2,
     "folder": "8",
-    "price": "39.00 TND",
+    "price": "39.00",
     "category": "collier"
   },
   {
@@ -77,7 +77,7 @@
     "description": "collier grain café argent ",
     "imageCount": 6,
     "folder": "collier",
-    "price": "39.00 TND",
+    "price": "39.00",
     "category": "collier"
   },
   {
@@ -86,7 +86,7 @@
     "description": "Collier torsadé doré",
     "imageCount": 8,
     "folder": "10",
-    "price": "39.00 TND",
+    "price": "39.00",
     "category": "collier"
   },
   {
@@ -95,7 +95,7 @@
     "description": "collier cartier argent",
     "imageCount": 2,
     "folder": "11",
-    "price": "29.00 TND",
+    "price": "29.00",
     "category": "collier"
   },
   {
@@ -104,7 +104,7 @@
     "description": "Collier cartier doré",
     "imageCount": 6,
     "folder": "12",
-    "price": "29.00 TND",
+    "price": "29.00",
     "category": "collier"
   },
   {
@@ -113,7 +113,7 @@
     "description": "Collier bracelet montre strass doré",
     "imageCount": 2,
     "folder": "13",
-    "price": "190.00 TND",
+    "price": "190.00",
     "category": "collier"
   },
   {
@@ -122,7 +122,7 @@
     "description": "Collier bracelet montre strass argent",
     "imageCount": 1,
     "folder": "14",
-    "price": "190.00 TND",
+    "price": "190.00",
     "category": "collier"
   },
   {
@@ -131,7 +131,7 @@
     "description": "Collier straas argent",
     "imageCount": 1,
     "folder": "15",
-    "price": "75.00 TND",
+    "price": "75.00",
     "category": "collier"
   },
   {
@@ -140,7 +140,7 @@
     "description": "Collier strass doré",
     "imageCount": 2,
     "folder": "16",
-    "price": "75.00 TND",
+    "price": "75.00",
     "category": "collier"
   },
   {
@@ -149,7 +149,7 @@
     "description": "Collier homme argent ",
     "imageCount": 5,
     "folder": "17",
-    "price": "39.00 TND",
+    "price": "39.00",
     "category": "collier"
   },
   {
@@ -158,7 +158,7 @@
     "description": "bracelet serpent argent",
     "imageCount": 3,
     "folder": "18",
-    "price": "25.00 TND",
+    "price": "25.00",
     "category": "bracelet"
   },
   {
@@ -167,7 +167,7 @@
     "description": "bracelet serpent doré",
     "imageCount": 6,
     "folder": "19",
-    "price": "25.00 TND",
+    "price": "25.00",
     "category": "bracelet"
   },
   {
@@ -176,7 +176,7 @@
     "description": "Collier homme argent",
     "imageCount": 2,
     "folder": "20",
-    "price": "39.00 TND",
+    "price": "39.00",
     "category": "collier"
   },
   {
@@ -185,7 +185,7 @@
     "description": "Collier swiss doré",
     "imageCount": 2,
     "folder": "21",
-    "price": "39.00 TND",
+    "price": "39.00",
     "category": "collier"
   },
   {
@@ -194,7 +194,7 @@
     "description": "collier panaché",
     "imageCount": 4,
     "folder": "22",
-    "price": "39.00 TND",
+    "price": "39.00",
     "category": "collier"
   },
   {
@@ -203,7 +203,7 @@
     "description": "Bracelet panaché",
     "imageCount": 1,
     "folder": "23",
-    "price": "25.00 TND",
+    "price": "25.00",
     "category": "bracelet"
   },
   {
@@ -212,7 +212,7 @@
     "description": "Collier afrique",
     "imageCount": 1,
     "folder": "24",
-    "price": "39.00 TND",
+    "price": "39.00",
     "category": "collier"
   },
   {
@@ -221,7 +221,7 @@
     "description": "collier croisé argent",
     "imageCount": 1,
     "folder": "25",
-    "price": "39.00 TND",
+    "price": "39.00",
     "category": "collier"
   },
   {
@@ -230,7 +230,7 @@
     "description": "Collier croisé",
     "imageCount": 1,
     "folder": "26",
-    "price": "39.00 TND",
+    "price": "39.00",
     "category": "collier"
   },
   {
@@ -239,7 +239,7 @@
     "description": "bracelet strass argent",
     "imageCount": 3,
     "folder": "27",
-    "price": "55.00 TND",
+    "price": "55.00",
     "category": "bracelet"
   },
   {
@@ -248,7 +248,7 @@
     "description": "bracelet strass doré",
     "imageCount": 1,
     "folder": "28",
-    "price": "55.00 TND",
+    "price": "55.00",
     "category": "bracelet"
   },
   {
@@ -257,7 +257,7 @@
     "description": "Bracelet swiss doré",
     "imageCount": 4,
     "folder": "29",
-    "price": "25.00 TND",
+    "price": "25.00",
     "category": "bracelet"
   }
 ]

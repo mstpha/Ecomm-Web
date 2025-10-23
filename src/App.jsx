@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from 'react';
-import { BrowserRouter as Router, Route, Routes } from 'react-router-dom';
+import { BrowserRouter as Router, Route, Routes, useLocation } from 'react-router-dom';
 import Nav from './app/Nav';
 import ProductDetail from './app/ProductDetail';
 import Shop from './app/Shop';
@@ -8,13 +8,13 @@ import productsData from './products.json';
 import toast from 'react-hot-toast';
 import { Toaster } from 'react-hot-toast';
 import Footer from './Footer';
-import { Analytics } from '@vercel/analytics/react';
+import Login from './app/Login';
+import Register from './app/Register';
 
 function App() {
   const [cartItems, setCartItems] = useState([]);
   const [searchTerm, setSearchTerm] = useState('');
   const [products, setProducts] = useState([]);
-
   const addToCart = (product, quantity) => {
     toast.success("Produit ajouté avec succès.");
     setCartItems(prevItems => {
@@ -49,12 +49,13 @@ function App() {
   const clearCartItems = () => {
     setCartItems([]);
   };
+  const location =useLocation();
 
   return (
-    <Router>
+    
       <div className="flex flex-col min-h-screen">
         <Toaster />
-
+      {(location.pathname !== '/' && location.pathname!=="/register") && (
         <Nav 
           setSearchTerm={setSearchTerm} 
           cartItems={cartItems} 
@@ -62,10 +63,12 @@ function App() {
           removeCartItem={removeCartItem} 
           clearCartItems={clearCartItems}
         />
-        
+      )}
+      
         <main className="flex-grow">
           <Routes>
-            <Route path="/" element={<Welcome />} />
+            <Route path="/" element={<Login />} />
+            <Route path="register" element={<Register/>}/>
             <Route path="/welcome" element={<Welcome />} />
             <Route 
               path="/shop" 
@@ -83,10 +86,8 @@ function App() {
         </main>
 
         <Footer />
-        <Analytics />
 
       </div>
-    </Router>
   );
 }
 

@@ -1,7 +1,8 @@
-import React, { useState, useRef, useEffect } from 'react';
+import React, { useState, useRef, useEffect, useContext } from 'react';
 import { Menu, ShoppingCart, Search, X, Home, ShoppingBag, ChevronDown, ChevronRight } from 'lucide-react';
 import { Link, useNavigate, useLocation } from 'react-router-dom';
 import ShoppingCartSideNav from './ShoppingCartSideNav';
+import { UserContext } from '../userContext';
 
 const Nav = ({ setSearchTerm, clearCartItems, cartItems, updateCartItem, removeCartItem }) => {
   const [isSideNavOpen, setIsSideNavOpen] = useState(false);
@@ -10,6 +11,7 @@ const Nav = ({ setSearchTerm, clearCartItems, cartItems, updateCartItem, removeC
   const cartNavRef = useRef(null);
   const [isShopExpanded, setIsShopExpanded] = useState(false);
   const [isHommeExpanded, setIsHommeExpanded] = useState(false);
+  const { user, logout, loading } = useContext(UserContext);
 
   const sideNavRef = useRef(null);
   const navigate = useNavigate();
@@ -88,8 +90,15 @@ const Nav = ({ setSearchTerm, clearCartItems, cartItems, updateCartItem, removeC
                 className="absolute right-3 top-1/2 transform -translate-y-1/2 text-[#4A3C31] cursor-pointer"
                 onClick={handleSearch}
               />
+
             </div>
           </div>
+          <span
+            className="text-[#1A9D8F] font-semibold underline decoration-2 underline-offset-4 hover:text-[#3CD6C5] transition-colors duration-300 cursor-pointer"
+          >
+            {user.fullName}
+          </span>
+
         </div>
       </nav>
 
@@ -101,9 +110,8 @@ const Nav = ({ setSearchTerm, clearCartItems, cartItems, updateCartItem, removeC
       {/* Side Navbar */}
       <div
         ref={sideNavRef}
-        className={`fixed top-0 left-0 h-full w-64 bg-[#4A3C31] text-[#F5F2E9] transform transition-transform duration-300 ease-in-out z-50 ${
-          isSideNavOpen ? 'translate-x-0' : '-translate-x-full'
-        }`}
+        className={`fixed top-0 left-0 h-full w-64 bg-[#4A3C31] text-[#F5F2E9] transform transition-transform duration-300 ease-in-out z-50 ${isSideNavOpen ? 'translate-x-0' : '-translate-x-full'
+          }`}
       >
         {/* Logo section */}
         <div className="h-56 bg-[url('/logo.jfif')] bg-center bg-cover bg-no-repeat relative">
@@ -116,10 +124,13 @@ const Nav = ({ setSearchTerm, clearCartItems, cartItems, updateCartItem, removeC
         {/* Menu items */}
         <ul className="mt-8 px-4">
           <li className="mb-6">
-            <Link to="/welcome" className="flex items-center text-lg hover:text-[#1A9D8F]" onClick={() => setIsSideNavOpen(false)}>
+            <div to="/welcome" className="flex items-center text-lg cursor-pointer hover:text-[#1A9D8F]" onClick={() => {
+              navigate("/welcome")
+              setIsSideNavOpen(false)
+            }}>
               <Home className="mr-4" size={24} />
               Main Page
-            </Link>
+            </div>
           </li>
           <li className="mb-6">
             <div
@@ -137,6 +148,16 @@ const Nav = ({ setSearchTerm, clearCartItems, cartItems, updateCartItem, removeC
             {isShopExpanded && (
               <ul className="mt-4 ml-4 bg-[#3A2C21] rounded-md p-3">
                 <li className="my-2">
+                              <div
+                    className="flex items-center text-md hover:text-[#1A9D8F] cursor-pointer transition-colors duration-300 pb-2"
+              onClick={()=>{
+                navigate("/shop")
+              setIsSideNavOpen(false)}}
+            >
+              <ShoppingBag className="mr-4" size={24} />
+              Shop
+
+            </div>
                   <div
                     className="flex items-center text-md hover:text-[#1A9D8F] cursor-pointer transition-colors duration-300"
                     onClick={toggleHommeExpanded}
@@ -152,13 +173,15 @@ const Nav = ({ setSearchTerm, clearCartItems, cartItems, updateCartItem, removeC
                     <ul className="mt-2 ml-4 space-y-2">
                       {['Bracelet', 'Casquette', 'Collier', 'Boucle'].map((item) => (
                         <li key={item}>
-                          <Link
-                            to={`/shop/homme/${item.toLowerCase()}`}
+                          <div
                             className="text-sm hover:text-[#1A9D8F] block py-1 px-2 ml-4 rounded transition-colors duration-300 hover:bg-[#4A3C31]"
-                            onClick={() => setIsSideNavOpen(false)}
+                            onClick={() => {
+                              navigate(`/shop/homme/${item.toLowerCase()}`)
+                              setIsSideNavOpen(false)
+                            }}
                           >
                             {item}
-                          </Link>
+                          </div>
                         </li>
                       ))}
                     </ul>
@@ -170,9 +193,9 @@ const Nav = ({ setSearchTerm, clearCartItems, cartItems, updateCartItem, removeC
           </li>
         </ul>
       </div>
-      <ShoppingCartSideNav 
-        isOpen={isCartOpen} 
-        setIsOpen={setIsCartOpen} 
+      <ShoppingCartSideNav
+        isOpen={isCartOpen}
+        setIsOpen={setIsCartOpen}
         cartItems={cartItems}
         updateCartItem={updateCartItem}
         removeCartItem={removeCartItem}

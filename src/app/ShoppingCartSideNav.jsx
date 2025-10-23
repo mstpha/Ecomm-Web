@@ -3,16 +3,12 @@ import { X, Plus, Minus, ShoppingCart } from 'lucide-react';
 import emailjs from 'emailjs-com';
 import { toast } from 'react-hot-toast';
 
-const parsePrice = (priceString) => {
-  const numericPrice = priceString.replace(/[^\d.]/g, '');
-  return parseFloat(numericPrice);
-};
 
 const ShoppingCartSideNav = forwardRef(({ isOpen, setIsOpen, cartItems, updateCartItem, removeCartItem }, ref) => {
   const [showConfirmModal, setShowConfirmModal] = useState(false);
   const [formData, setFormData] = useState({ fullName: '', phoneNumber: '', address: '' });
   const [isSubmitting, setIsSubmitting] = useState(false);
-
+  console.log(formData)
   const handleInputChange = (e) => {
     const { name, value } = e.target;
     setFormData({ ...formData, [name]: value });
@@ -20,7 +16,7 @@ const ShoppingCartSideNav = forwardRef(({ isOpen, setIsOpen, cartItems, updateCa
 
   const calculateTotal = () => {
     const subtotal = cartItems.reduce((total, item) => {
-      const price = parsePrice(item.price);
+      const price = item.price;
       return total + price * item.quantity;
     }, 0);
     return (subtotal + 6).toFixed(2); // Add 6 DT to the subtotal
@@ -31,35 +27,10 @@ const ShoppingCartSideNav = forwardRef(({ isOpen, setIsOpen, cartItems, updateCa
     e.preventDefault();
     setIsSubmitting(true);
     const itemsList = cartItems.map(item => {
-      const price = parsePrice(item.price);
+      const price = item.price;
       return `${item.name} x${item.quantity} prix: ${price.toFixed(2)} Total: ${(price * item.quantity).toFixed(2)}`;
     }).join('\n');
 
-    try {
-      await emailjs.send(
-        'service_rpfwwoe',
-        'template_5i5u9zk',
-        {
-          to_email: 'ordersbracelettunisie@gmail.com',
-          order_items: itemsList,
-          customer_name: formData.fullName,
-          customer_phone: formData.phoneNumber,
-          customer_address: formData.address,
-          total_price: calculateTotal()+6,
-        },
-        'T35n8dyVRSaLvgNsH'
-      );
-      cartItems.forEach(item => removeCartItem(item.id));
-      setFormData({ fullName: '', phoneNumber: '', address: '' });
-      setShowConfirmModal(false);
-      setIsOpen(false);
-      toast.success("Commande confirmée avec succès!");
-    } catch (error) {
-      console.error('Failed to send email:', error);
-      toast.error('Erreur lors de la confirmation de la commande. Veuillez réessayer.');
-    } finally {
-      setIsSubmitting(false);
-    }
   };
 
   return (
